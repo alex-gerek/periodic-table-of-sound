@@ -86,3 +86,5 @@ Put them in `data/material/seams/<track name>/` with a `joins.txt` that lists th
 ## 8. A new live set for tapping (2026-11-27, ladder v2, issue #41)
 
 The live set of 2026-11-27 is now development data. Step 2026-11-27-ladder-002 needs a new one, tapped once after the candidate is frozen. This time Claude chooses the recordings, under the rules of section 6 (licence, length, `SOURCES.txt`), so the tapper has not heard them before. Lex only taps, with the same page and protocol. Claude asks before downloading any file.
+
+**Status (2026-11-27):** 18 recordings chosen and cut (`data/material/live2/SOURCES.txt`). The page is the launch configuration `pts-tap-live2` (http://127.0.0.1:8773). Lex taps them once; the ladder is run on them only after all labels are in.

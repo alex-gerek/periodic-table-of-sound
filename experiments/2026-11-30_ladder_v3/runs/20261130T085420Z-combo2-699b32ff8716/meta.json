@@ -1,0 +1,29 @@
+{
+ "run_id": "20261130T085420Z-combo2-699b32ff8716",
+ "label": "combo2",
+ "started_utc": "2026-11-30T08:54:20.144428+00:00",
+ "revision": "699b32ff8716",
+ "local_changes": false,
+ "diff_sha256": null,
+ "command": [
+  "dev_sweep.py",
+  "combo2",
+  "7",
+  "{\"g\": null, \"h\": [0.02, 2.5], \"s\": false, \"v\": true}"
+ ],
+ "python": "3.14.3",
+ "numpy": "2.4.2",
+ "code_sha256": {
+  "dev_sweep.py": "9a5016d7d6fd9f2587913c0eb424ee81b9f4d4ba34eda85b6fff15d6beb33e2d",
+  "generators.py": "b7b1627e9d1b6ba081fa89827fc1cffad88e5346135f2d09ef726c894797e2de",
+  "holdout.py": "a225c2595cb92d41a66c97cb945f75b3bfcb7566fcacfc171c93335ae1c2e603",
+  "ladder_v3.py": "45c9e5f4c245366077911e704e0ee7ee638a5e86bfa7e59b14073d9afc8d967f",
+  "score_L.py": "524c93fd213301c15b52d0943c068ec79a1f0fa1eeb6bdd451ef746f155d9adb",
+  "test_ladder_v3.py": "5b6844bcc11bb5ef650c6af2c8e89cd10be67228c331e0e292eee1ba9a06db77"
+ },
+ "pts_env": {
+  "PTS_TAPPING_DIR": "cae05ce0776ddf78"
+ },
+ "outcome": "completed",
+ "ended_utc": "2026-11-30T09:13:23.625255+00:00"
+}

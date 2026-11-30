@@ -1,0 +1,25 @@
+{
+ "run_id": "20261130T071357Z-dev-004177796f40",
+ "label": "dev",
+ "started_utc": "2026-11-30T07:13:57.572070+00:00",
+ "revision": "004177796f40",
+ "local_changes": false,
+ "diff_sha256": null,
+ "command": [
+  "dev_sweep.py",
+  "dev",
+  "7"
+ ],
+ "python": "3.14.3",
+ "numpy": "2.4.2",
+ "code_sha256": {
+  "dev_sweep.py": "9a5016d7d6fd9f2587913c0eb424ee81b9f4d4ba34eda85b6fff15d6beb33e2d",
+  "generators.py": "b7b1627e9d1b6ba081fa89827fc1cffad88e5346135f2d09ef726c894797e2de",
+  "ladder_v3.py": "45c9e5f4c245366077911e704e0ee7ee638a5e86bfa7e59b14073d9afc8d967f"
+ },
+ "pts_env": {
+  "PTS_TAPPING_DIR": "cae05ce0776ddf78"
+ },
+ "outcome": "completed",
+ "ended_utc": "2026-11-30T08:36:24.593150+00:00"
+}
