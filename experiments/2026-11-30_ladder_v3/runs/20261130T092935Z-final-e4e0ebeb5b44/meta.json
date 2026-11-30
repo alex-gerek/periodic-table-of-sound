@@ -1,0 +1,29 @@
+{
+ "run_id": "20261130T092935Z-final-e4e0ebeb5b44",
+ "label": "final",
+ "started_utc": "2026-11-30T09:29:35.847002+00:00",
+ "revision": "e4e0ebeb5b44",
+ "local_changes": false,
+ "diff_sha256": null,
+ "command": [
+  "holdout.py",
+  "final",
+  "7"
+ ],
+ "python": "3.14.3",
+ "numpy": "2.4.2",
+ "code_sha256": {
+  "dev_sweep.py": "9a5016d7d6fd9f2587913c0eb424ee81b9f4d4ba34eda85b6fff15d6beb33e2d",
+  "generators.py": "b7b1627e9d1b6ba081fa89827fc1cffad88e5346135f2d09ef726c894797e2de",
+  "holdout.py": "a225c2595cb92d41a66c97cb945f75b3bfcb7566fcacfc171c93335ae1c2e603",
+  "ladder_v3.py": "adc4b740bb1423b2ef77541dc04ad803c3f1d235facb90198aeeb79c91ca9229",
+  "score_L.py": "524c93fd213301c15b52d0943c068ec79a1f0fa1eeb6bdd451ef746f155d9adb",
+  "test_ladder_v3.py": "5b6844bcc11bb5ef650c6af2c8e89cd10be67228c331e0e292eee1ba9a06db77"
+ },
+ "pts_env": {
+  "PTS_METRO_STEMS": "ea41d9eb691472f7",
+  "PTS_TAPPING_DIR": "ec5477b6a44053d1"
+ },
+ "outcome": "completed",
+ "ended_utc": "2026-11-30T09:44:57.842276+00:00"
+}
