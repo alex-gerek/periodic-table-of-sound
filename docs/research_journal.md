@@ -718,3 +718,330 @@ The entries below were **reconstructed on 2026-11-12** from commits, experiment 
   - **Check L was not run (deviation from the plan, decided after the H3 failure).** The decision is already fixed by H3; a run on L could not change it and would make L development data, the only blind live set. It stays held out for the next candidate, as after check L's labelling (step of `67386b9`). H4 and H5 are not scored.
   - **Diagnosis after the decision** (`diag_F_after_decision.py`, six F seeds, which are development data from now on): H alone gives no ladder on any of them; on five clap seeds the false level comes from V: four from the `harmonic_change` seed (alone or confirmed by H; 191 to 235 BPM), one from the fine flux (39.3 BPM). The same band (228 to 240 BPM) is behind every false ladder on the dev, R and N negatives. The harmonic-change envelope seems to carry a periodicity of about 0.26 to 0.31 s of its own on broadband events. This was visible on development (both dev false ladders were V-harm + H at 230 and 237 BPM), but the dev negatives had no event trains, so the constraint did not catch it; the new free-rhythm family did. Lesson: a seed envelope added to the ladder needs negatives with irregular events in development, not only in the held-out check.
   - **Next decision:** a next candidate (issue #41) could keep H (no false ladder of its own on any set; dev gain track_05 and +143 synthetic signals) and drop or rebuild V's harmonic-change path, with free-rhythm event trains (new seeds) added to the development negatives. It would need a new pre-registration; L stays blind for it.
+
+### 2026-12-12-level-001: which rung of the ladder is "the beat"? A reference level on the metrical ladder (issue #41; draft)
+
+- **State:** **draft pre-registration**, written on 2026-12-12 before any code of the candidates exists. Nothing has been run for it. It waits for review by the second assistant and the owner's agreement; no counted run and no run on real audio happens before both.
+- **Owner:** Claude (research lead). **Issue:** filed under #41 for now; a dedicated issue ("reference level on the ladder") is proposed to the owner and will be named here once it exists.
+- **Previous steps:** 2026-11-12-pulse-001..003 and bands-001 (choosing the level from the signal), 2026-11-13-tapping-001 (the listener's level), 2026-11-13-ladder-001 (report all levels), 2026-11-22-live-001 and ladder-diag-001 (live coverage), 2026-11-27-ladder-002, 2026-11-30-ladder-004 (coverage candidates, not adopted).
+- **Prior work checked in the cross-project registry (2026-12-12):** overlap O6. PHARMAKON note 25 decides the tempo octave with a signal rule (climb from the slowest level until the off-beats stop carrying kick, body or snare hits, ratio < 0.6) and shows the other octave as an alternative; acc1 86% on 22 synthetic tracks and 75% on 32 held-out synthetic tempos. It was never scored against tapped beats. No project has scored a level-choice rule against human taps except tapping-001 here. Nothing below repeats an experiment; testing note 25's idea against taps is one of the new parts.
+
+#### What is known and closed
+
+- Every miss of every single-period rule on tapped music is a metrical relative of the tapped beat (x2, x3, 1/2); none is unrelated (tapping-001). The difficulty is the choice of level, not finding the grid.
+- Rules that refine towards faster levels (pulse v1, v2) win on synthetic sets whose "beat" is a generator convention, and lose on tapped labels (old 9, v1 7, v2 7 of 12). Synthetic labels cannot decide the level.
+- Band envelopes add nothing about the level once hat conventions are removed (bands-001, within its scope).
+- The ladder (ladder-001) answers by not choosing: it reports every confirmed level, and the tapped beat was on it on 12 of 12 studio tracks. On live excerpts it was on it only 6 of 16 times (live-001); the coverage line (ladder-002, ladder-004) is still open under #41.
+- The one listener tapped slow levels: half time at 174 BPM, the bar of a 3/4 waltz, the dotted beat of 6/8, and on the blind set L 7 of 13 beats under 65 BPM.
+
+#### What is open, and what this step adds
+
+- **Open:** the table names one "beat" per element card and in the scoreboard, but no rule for which rung is the beat has been validated against a listener. The old rule's single period (`envelope_periodicity`) is used by default.
+- **New here:** (1) rules that choose a rung of the confirmed ladder from a perceptual prior on the period, rather than from the signal alone; (2) an ambiguity flag that names the second rung when two are close, so that a half/double choice is reported as such instead of being hidden; (3) an objective stability check of the choice that needs no listener; (4) PHARMAKON note 25's off-beat rule scored against taps for the first time.
+- **Not new, not repeated:** more listeners. The 2026-11-13 decision asked for them; under the owner's rule there are no new listening tests, so this step uses only taps that already exist, and its limits say so.
+
+#### Question and hypothesis
+
+- **Question:** given the confirmed ladder, can a fixed rule choose the rung that the listener tapped more often than the old rule's single period, and say honestly when two rungs are equally good?
+- **Hypothesis (direction fixed now):** a period prior (a resonance near 0.5 to 0.7 s, as reported in the tapping literature, e.g. Parncutt 1994, van Noorden and Moelants 1999; the second assistant is asked to check these references) combined with the ladder chooses the tapped rung on more covered development tracks than the old rule. Expected risk, also fixed now: this listener taps slower than the literature's resonance, so the a-priori prior may pick the rung below the tapped one on about a third of the tracks.
+
+#### Data and split status (before this step)
+
+| Set | Size | Status | Use here |
+|---|---|---|---|
+| D1: tapped studio tracks, 2026-11-13 | 12 verified (1 incomplete excluded) | development (seen in tapping-001, ladder-001, R checks) | accuracy, stage A |
+| D2: live set 1, 2026-11-27 | 15 verified + 1 ambiguous; 3 none | development (live-001, diag, ladder-002, ladder-004) | accuracy, stage A; the ambiguous track is scored against both levels and reported apart |
+| D3: recordings of D1 and D2 long enough for two non-overlapping 30 s excerpts | about 20 (counted and listed before scoring) | development | stability, stage A |
+| D4: new synthetic tempo sweeps (seeds 9000 to 9399, never generated) | 400 | fresh, but synthetic truth is not perceptual | stability only, stage A |
+| L: live set 2, tapped 2026-11-29 | 13 verified, 5 none | **sealed** (`taps.json` SHA-256 `a70aee2b…5aae`); no ladder has run on it | **not touched in stage A**; stage B only, see below |
+
+Stage A must not read any file under `D:/PTS_data/tapping_live2`; the code refuses that path and a unit test checks the refusal.
+
+#### Candidates (fixed now; the only fitted one is labelled as such)
+
+All rules choose among the levels of the frozen v1 ladder (`pts/ladder.py`, unchanged) whose period lies in 0.25 to 2.0 s (the seed range). An empty ladder gives no choice.
+
+- **B0, baseline:** the ladder's seed, which is the old rule's single period. This is today's answer.
+- **R0, period prior only:** the level nearest to tau0 = 0.6 s on a log scale. No parameter is fitted; tau0 is taken from the literature before scoring.
+- **R1, prior times salience:** score = exp(-(log2(tau / 0.6))^2 / 2) x s(tau), where s is the significance (sigma) of `confirm_period` at that level's lag in the full-band onset envelope. The width (1 octave) is fixed now, not fitted.
+- **P, off-beat rule after PHARMAKON note 25:** start at the slowest level of the range; move to the next faster level while the events of that faster level that fall between the current level's events carry at least 0.6 of the current level's event strength in the low (40 to 150 Hz) or mid (150 to 2500 Hz) band of the ladder's accent bands (the high band is excluded, as note 25 excludes hats). The 0.6 is note 25's constant, unchanged. Reimplemented in this repository with numpy only; PHARMAKON's code is not imported or changed.
+- **R2, listener prior (fitted, reported apart):** R0 with tau0 chosen by leave-one-track-out on D1 + D2 from the grid 0.4 to 1.2 s in steps of 1/12 octave. It describes this one listener; it can be selected only by the rule below.
+- **Ambiguity flag (on R0, R1, R2):** if the second-best level's score is at least 0.8 of the best, both are reported, the best first. For R0 the score is the prior value. The 0.8 is fixed now.
+
+#### Metrics
+
+On the verified tracks of a set, a level hits if it is within 3% of the tapped beat (the live-001 tolerance).
+
+- **M1, choice given coverage:** among tracks whose tapped beat is on the ladder, the share where the chosen level hits. This isolates the choice from the coverage problem of #41.
+- **M2, end to end:** among all verified tracks, the share where the chosen level hits (an empty ladder is a miss). B0 is compared on the same tracks.
+- **M3, what the misses are:** counts of chosen / tapped = 2, 3, 1/2, 1/3, other.
+- **M4, top two:** hit if the tapped beat is the best level or the flagged second; with the flag rate (share of tracks flagged).
+- **M5, stability (no listener):** on D3, the share of recordings whose two excerpts give the same chosen level (within 3%). On D4 (click and groove trains with accents every 2nd or 3rd beat, tempo swept from 40 to 240 BPM in 400 steps, other parameters as the ladder-002 dev clicks), the number of non-monotone switches of the chosen period as tempo rises, and where each switch happens.
+
+#### Stage A: development only (selection and freeze)
+
+- Run once on D1, D2, D3 and D4 (one run ID through `experiments/runlog.py`), every candidate beside B0.
+- **Selection rule, fixed now.** A candidate qualifies if, on D1 + D2: (a) M2 is not below B0's M2; (b) the flag rate is at most 30%; (c) on D4 at most 5% of the sweeps have a non-monotone switch. Among the qualifying candidates the one with the most M1 hits is frozen; ties go to fewer parts (R0, then R1, then P). R2 can be frozen only if its leave-one-out M1 exceeds the best non-fitted candidate by at least 2 tracks, and then only as a listener-specific option, never as the table's default.
+- **Stop rule:** if no candidate has at least 2 more M1 hits than B0 on D1 + D2, the step ends as a negative result: the table keeps the full ladder with no chosen rung, B0 stays the default single period, and L stays sealed.
+- The frozen rule, its constants and the code hash are committed before stage B.
+
+#### Stage B: the one look at L (fixed now, run later)
+
+- L is spent once. It is run only together with the next frozen ladder candidate of #41 (if there is one by then), in the same single run, so that one look answers both coverage and choice; if the owner prefers not to wait, it may run with v1 alone, and then the next coverage candidate needs a new blind live set. The choice between these two is the owner's.
+- Before the run, the SHA-256 of `taps.json` is checked; a mismatch stops the run. Labels come from `label()` of `experiments/2026-11-22_live_ladder/score_live.py`, unchanged.
+- **H-B1:** the frozen rule's M1 on L is at least 70% of the covered verified tracks, and its count of M1 hits is at least B0's.
+- **H-B2:** its M2 on L is not below B0's.
+- **H-B3:** on fresh sweeps (seeds 9400 to 9799, never generated) at most 5% non-monotone switches.
+- **Decision rule:** if H-B1, H-B2 and H-B3 all hold, `pts.ladder` gains a reported field "reference level" (the chosen rung, with the flagged second rung when there is one); the full ladder stays the primary output and nothing else changes. If any fails, nothing is adopted and the result is recorded.
+
+#### Validity checks (C0), before any metric is read
+
+- C0.1: the v1 ladders recomputed on D1 and D2 equal the saved ones (ladder-001 tapped run `20261113T071718Z-tapped-0c5a17c948e5`, live-001 run `20261127T102058Z-live-64a2df2cc33c`) to 0.1 BPM. Note: D1's ladders were computed on drum stems while the taps were made on full mixes; this stays as in ladder-001 and is reported.
+- C0.2: the labels of D1 and D2 equal the saved labels.
+- C0.3: no path under `tapping_live2` is opened in stage A (test plus a check of the run's file log).
+- C0.4: unit tests on synthetic signals: R0 picks the level nearest 0.6 s; P stays at the slow level on a half-time groove with nothing between the beats and moves down when the off-beats carry the snare.
+- C0.5: every chosen level is a level of the ladder (no new periods are introduced).
+- A run that fails a C0 check is invalid; it is kept and not scored.
+
+#### Limits known before any run
+
+- One listener for every label. A rule that matches this listener may not match another; the literature reports listeners split between octaves on many pieces. The adopted field would be "a reference level calibrated on one listener", and the ladder stays primary.
+- Small sets: D1 + D2 give about 18 covered tracks under v1, L perhaps 6 to 10. Stage B can only reject a weak rule (below about 40% true accuracy), not prove a good one.
+- The development taps are already known to the research lead; R0 and R1 use a literature prior fixed before scoring, but the expectation in the hypothesis was written knowing them. R2 is fitted on them by design.
+- The choice is bounded by coverage: where the tapped beat is not on the ladder (10 of 16 live excerpts under v1), no rule can choose it. That is #41's problem, measured apart by M1 against M2.
+
+#### Cost
+
+- Stage A: writing the code and tests, then one light run of about 30 ladders on 30 s excerpts plus about 20 excerpt pairs, plus 400 synthetic sweeps of 30 s: estimated 15 to 40 minutes on one process, daytime, never in parallel with another project's long run. Stage B: a few minutes for L alone.
+
+#### Clarification 1 to level-001, 2026-12-12 (after the second assistant's review; still nothing run)
+
+- **Meaning of the result.** The ladder stays the main result. The reference level is a testable hypothesis about one listener's choice, named in code and text **"reference level, checked against one listener's tapping"**, not "where people count". When two rungs score close (the flag), both are shown, the reference first. The second assistant agreed with this meaning; **the owner's confirmation is pending** and is recorded here when given.
+- **Terms.** *Subdivision* = a shorter period (more often, e.g. 0.25 s under a 0.5 s beat). *Half tempo* = a longer period (less often, 1 s for a 0.5 s beat). *Bar* = a grouping level. "Half" alone is not used. Correspondingly, tapping-001's 9 against 7 of 12 does not show that the old rule is better; it shows only that the candidates were not better.
+- **Rule P, corrected after reading PHARMAKON's code** (`track_map_engine.py` at PHARMAKON commit `cf93349`, functions `_beat_offbeat` and step 2 of `detect_tempo`). The draft's description (descend while the faster level's in-between events are strong) had the right idea but not the implementation. P is now:
+  - rungs = the ladder's levels in 0.25 to 2.0 s, tested **from the slowest**;
+  - for a rung tau: the phase is the one that maximises the mean of the low + mid accent envelopes (each spread by a maximum over ±10 ms) on the grid of tau; beat positions are that grid, off-beat positions are the midpoints (tau / 2 later); per band (low 40 to 150 Hz, mid 150 to 2500 Hz; the high band is excluded, as PHARMAKON excludes hats), ratio = mean at off-beats / mean at beats;
+  - the chosen rung is the **slowest rung whose largest ratio is below 0.6** (a rung whose midpoints still carry hits is "too slow"); if no rung qualifies, the rung nearest 0.5 s (120 BPM) on a log scale, as PHARMAKON's fallback;
+  - P's flag follows PHARMAKON's margin: flagged if 0.6 minus the chosen rung's ratio, or the next slower rung's ratio minus 0.6, is below 0.15; the flagged second rung is the neighbour on the side of the smaller margin;
+  - differences from PHARMAKON, recorded: only confirmed ladder rungs are tested (PHARMAKON tests octaves of its tempo, confirmed or not); a rung below a grouping by 3 is still tested at its midpoints, as PHARMAKON does, which may misread triple metres; ±10 ms replaces PHARMAKON's ±1 frame.
+- **Stability is an acceptance condition, defined now** (it was only reported in the draft). Both gates compare against B0, because coverage changes of the ladder itself move every rule; zero switches is not required.
+  - **D3 excerpt pairs:** for each recording of D1 and D2 whose music lasts at least 60 s, excerpt A is the tapped excerpt and excerpt B is the 30 s right after it if it fits, otherwise right before it (the list of pairs is written to the run folder before any rule runs). A pair is *scorable* if both ladders are non-empty; *agree* if the two reference levels are within 3%. Pairs with an empty ladder are counted and reported, not scored. A flagged second rung does not count as agreement (it is reported separately). **Gate S-D3:** the candidate's disagreeing pairs are at most B0's plus 1. If fewer than 8 pairs are scorable, S-D3 is reported as not evaluable, and the candidate can then be frozen on S-D4 alone, which is recorded.
+  - **D4 sweeps, defined exactly:** 20 families (seed 9000 + f, f = 0 to 19: click train or groove in turn, accent every 2nd or 3rd beat, jitter 0 to 4%, the ladder-002 dev click generator), each at 20 tempi log-spaced from 40 to 240 BPM (400 signals). Along a family, the reference level is expressed as its ratio to the generator's beat; a *flip-back* is a step to a higher tempo where that ratio falls (the choice moves back to a faster relative rung). Points with an empty ladder are skipped. **Gate S-D4:** the number of families with at least one flip-back is at most B0's plus 1. Absolute counts and where each flip-back happens are reported.
+  - The selection rule's criterion (c) (at most 5% of sweeps with a non-monotone switch) is **replaced** by S-D3 and S-D4. H-B3 in stage B becomes S-D4 on fresh families (seeds 9400 to 9419, same design).
+- **Literature:** the second assistant reports that it checked the references for the period prior; the prior (tau0 = 0.6 s, width 1 octave) is unchanged.
+- Nothing else in the draft changes. No code exists yet; nothing has been run; L is sealed.
+
+#### Clarification 2 to level-001, 2026-12-12 (second review; still nothing run)
+
+- **S-D4, flip-backs counted between levels, not as noise.** Along a family, the reference level's ratio q to the generator's beat is snapped to the nearest metrical relative in {1/4, 1/3, 1/2, 1, 2, 3, 4, 6} if it lies within 4% (log scale) of it; otherwise the point is *unrelated*. A *flip-back* is a step to a higher tempo where the snapped level falls (for example 2 to 1, or 1 to 1/2). Changes inside the tolerance (1.01 to 0.99) are the same level and do not count. Per family the run reports separately: points with an empty ladder, unrelated points, and steps where the ladder's own set of rungs changes. **Skipped points are not evidence of stability:** the gate counts flip-backs among scored points only, and every family with a skipped point is listed beside the gate.
+- **S-D3, eligibility from the actual excerpt bounds.** Let the tapped excerpt be [a0, a1] (30 s) and the music span be [m0, m1] (music start as in the live-001 tooling; the end of the file). Excerpt B is [a1, a1 + 30] if a1 + 30 <= m1, otherwise [a0 - 30, a0] if a0 - 30 >= m0, otherwise the recording is not eligible (counted, with its bounds). The 60 s condition of clarification 1 is withdrawn. **Sources:** for D1 both excerpts are cut from the drum stem (the material its ladders and scores used); for D2 both are cut from the full recording (what was tapped). Reproducing the saved whole-stem ladders of D1 stays a separate check (C0.1); M1 and M2 on D1 use the whole drum stems, as in ladder-001.
+- **What the stability gates can claim.** B0 + 1 and the 8-pair floor are working conditions chosen in advance. With 8 pairs one more disagreement is 12.5 points, so passing S-D3 means "worsening against B0 is bounded", not "stability is shown". If S-D3 is not evaluable, the result carries the limit "stability on real music not shown"; S-D4 is synthetic and does not stand in for it.
+- **Rule P, closer to PHARMAKON.** P now computes PHARMAKON's own band envelopes on our audio, reimplemented with numpy and scipy from `_onset_bands` at PHARMAKON commit `cf93349`: STFT 2048, hop 256, log(1 + 1000 |X|), half-wave rectified frame difference, summed in the bands 20 to 150, 150 to 2000 and 2000 to 6000 Hz (kick, body, snare; the 6 to 16 kHz hats band is not used, as in PHARMAKON), minus a 0.4 s moving mean, floored at 0, divided by its standard deviation. The spread is ±1 frame, as in PHARMAKON. This replaces the two ladder accent bands of clarification 1. **Remaining differences, recorded:** P tests only confirmed ladder rungs (PHARMAKON tests octaves of its own tempo estimate, confirmed or not); P's range is 0.25 to 2.0 s (240 to 30 BPM; PHARMAKON 50 to 210 BPM); rungs under a grouping by 3 are tested at midpoints, which may misread triple metres.
+- **Flag, edge cases (all rules):**
+  - a ladder with one rung in the range: no flag; reported as *single rung*;
+  - P, chosen rung is the slowest in the range: the slower margin is taken as 1.0 (no slower rung), as in PHARMAKON;
+  - P, flagged: the second rung is the next faster rung if the margin on the chosen rung's own ratio is the smaller one, otherwise the next slower rung; if that neighbour is not on the ladder, the flag is kept with *no neighbour on the ladder* and no second rung;
+  - P, fallback (no rung below 0.6): always flagged as *not decided*; the second rung is the next nearest to 0.5 s on a log scale;
+  - R0, R1, R2: the second rung is the runner-up score; with a single rung there is no flag.
+  - Each flag reason is reported; for M4, a flag without a second rung counts as best rung only.
+- **Related work in a private sibling project (separation engine), reflected at the owner's request before the freeze.** Details are in the internal journal. What level-001 takes from it, without a new run and without a new candidate:
+  - **a check case:** there, a 2.0 s loop whose period fell between envelope frames was taken as 4.0 s, because the split peak lost to the double period's single-frame peak. Added as **C0.6:** a synthetic pulse whose period falls between envelope frames (on-frame and half-frame versions of the same signal, at 0.5 s and 2.0 s); each rule must choose the same rung (within 3%) in both versions;
+  - **a lesson about rules:** its fix (the shortest local maximum within 80% of the largest) is itself a level-choice rule that prefers the faster level. That is the direction of pulse v1/v2, which did not do better on taps, so it is not added as a candidate here;
+  - **a feature for later, not for this step:** it measures repetition of the spectral pattern (per-bin autocorrelation averaged up to 8 kHz) rather than onsets. That bears on coverage for voice and soft chords (issue #41), not on choosing a rung. A similar non-percussive envelope (V, harmonic change, ladder-004) produced false ladders on free-rhythm negatives, so any such envelope needs free-rhythm event trains among its development negatives;
+  - **what it does not answer:** its period serves the separation of an accompaniment; success there does not show agreement with a listener's tapping. Its saved results have no taps, so there is nothing to compare against the listener here.
+- Nothing else changes. No code exists yet; nothing has been run; L is sealed. Stage A runs only after the second assistant closes the review and the owner agrees.
+
+#### Review of the stage A protocol closed, 2026-12-12
+
+- The second assistant closed its review of the stage A protocol at commit `1684654` with no blocking remarks. This closes the review of the protocol only; it does not validate future code or the method. A failing C0 check (including C0.6) makes a run invalid; the cause is kept and analysed before any metric is read.
+- Still needed before any run: the owner's own decision on the meaning of the result and on starting stage A (forwarded messages do not stand in for it). Nothing has been run; L is sealed.
+
+#### Owner's decision, 2026-12-12
+
+- The owner answered "Yes, run stage A" to the question whether they agree with the meaning of the result (the ladder is the main result; the reference level is checked against one listener's tapping) and allow stage A. Stage A starts now: code first, the C0 checks on synthetic signals, then one run. Stage A uses development data only; a bug found after the run is fixed under a new run ID, with the first run kept. The second assistant reviews the code and the run together afterwards (a change from the order announced earlier, where code review came first; stage B, the one look at L, still waits for a code review).
+
+#### Stage A, crashed run and input repair, 2026-12-12
+
+- **Run `20261212T184110Z-stageA-92cf24f5c043` crashed** while loading the inputs, before any ladder, C0 check or metric: `D:/PTS_data/tapping_live/audio/track_11.wav` (the school marching band excerpt of live set 1) was **0 bytes**. It was read in live-001 on 2026-11-27 (its ladder 53.7 BPM is saved), so it was emptied afterwards; the cause is not known (the computer restarted after a system error on 2026-11-30). The folder of the crashed run is kept. A second empty file was found while searching: `D:/PTS_data/tapping_live_17rec_2026-11-22/audio/track_03.wav` (an older cut, not used here).
+- **Repair:** the excerpt was cut again from its source recording with the live-001 tool's own steps (`make_excerpts.py`: start 15.348 s, 30 s, 50 ms fades, peak 0.89, PCM 16); its SHA-256 equals the one written in the key on 2026-11-27 (`078cf36e…4b1c`), so the file is byte for byte the tapped excerpt. The empty file is kept beside it as `track_11.wav.zero-bytes-found-2026-12-12`. The other 19 excerpts match their key hashes.
+- **Code change before the rerun:** check C0.0 added to `stage_a.py`: every D2 excerpt must match its key hash, or the run stops as invalid. No other change. The rerun gets a new run ID.
+
+#### Stage A outcome, 2026-12-12
+
+- **Run `20261212T184219Z-stageA-b38183c3cb74`** (code `b38183c`, 467 s, one process). Every C0 check holds: C0.0 inputs, C0.1 ladders reproduce the saved ones, C0.2 labels, C0.3 L not opened (file log in `results.json`), C0.4 units, C0.5 choices on the ladder, C0.6 on and between frames (also for R2 with its fitted tau0). The run is valid. Before it, the rules were tried only on synthetic signals with seeds outside every registered set (base 123000, 12 signals) to check the code.
+- **Choice on development (verified tracks; M1 = covered tracks, M2 = all verified tracks):**
+
+  | Rule | D1 M1 | D2 M1 | **D1 + D2 M1** | D1 + D2 M2 | Flags | Top two (M4) |
+  |---|---|---|---|---|---|---|
+  | B0 (today's single period) | 9/12 | 3/5 | **12/17** | 12/27 | 0/21 | 12/27 |
+  | R0 (prior, 0.6 s) | 11/12 | 5/5 | **16/17** | 16/27 | 3/21 | 17/27 |
+  | R1 (prior x salience) | 11/12 | 5/5 | **16/17** | 16/27 | 2/21 | 17/27 |
+  | P (PHARMAKON off-beat rule) | 8/12 | 3/5 | **11/17** | 11/27 | 6/21 | 14/27 |
+  | R2 (fitted, tau0 0.673 s, leave one out) | 11/12 | 5/5 | **16/17** | 16/27 | 3/21 | 17/27 |
+
+  - R0 and R1 make the same choice on every verified track. Against B0 they gain the dotted beat of `meter_6-8_retake` (105 BPM; B0 210), the half time of `tempo_174_4-4` (87 BPM; B0 43.5), and two live tracks where B0 took twice the tapped tempo (body percussion 109.6 against 219.2; a street band 98.8 against 197.7). They lose nothing B0 has.
+  - The one covered miss of R0 and R1 is `meter_6-8` (tapped the dotted beat at 63.4 BPM; chosen 128.0, x2), flagged by R0. The other misses (M3) are on tracks where the tapped beat is not on the ladder (10 of the 27 verified tracks: 7 empty ladders, 3 without the tapped level), so no rule could choose it.
+  - P chooses the faster level where its midpoints carry hits; its misses are mostly half the tapped period (7 of 10 misses, x1/2), the direction of the pulse candidates that lost on taps in 2026-11-13.
+  - The fitted listener prior (R2) adds nothing over the literature prior: tau0 = 0.673 s, the same choices.
+  - The ambiguous live track (brass band, tapped 122 or 60 BPM): every rule hits (120.9 BPM).
+- **Stability:**
+  - S-D3: 21 of the pairs are scorable (both ladders non-empty), so the gate is evaluable. Disagreeing pairs: B0 4, R0 4, R1 4, P 3, R2 5. Every rule is within B0 + 1. Passing means "no more unstable than B0", not "stable".
+  - S-D4: families with at least one flip-back: B0 16, R0 14, R1 12, P 15, R2 15 of 20. Every rule is within B0 + 1. **High absolute counts, for every rule including B0:** the ladder's own seed flips between the beat and twice the beat near 200 to 240 BPM, at the bottom of its 0.25 s seed range, and with 1 to 4% jitter at some slower tempi. R0's flip-backs are mostly at 240 BPM (3 to 2 in triple accents). This is a property of the ladder at fast tempi as much as of the rules; it is recorded as a limit, and a rule cannot be called stable on synthetic sweeps from this.
+- **Selection, by the rule fixed before the run:** R0, R1 and R2 qualify (M2 not below B0, flag rate at most 30%, S-D3 and S-D4 within B0 + 1); P does not (M2 11 < 12). R0 and R1 tie on M1 (16); the tie goes to fewer parts: **R0 is frozen** (`refsel.rule_r0`, TAU0 = 0.6 s, width 1 octave, flag at 0.8, range 0.25 to 2.0 s, code `b38183c`). The stop rule does not apply (16 >= 12 + 2). R2 is not a listener option (it does not beat the best non-fitted rule by 2).
+- **What this supports, and what not:** on the development tracks of one listener, choosing the rung nearest 0.6 s chooses the tapped rung far more often than today's single period (16 against 12 of 17 covered tracks) and never loses one that B0 had. It does not show that this holds for other listeners or for unseen music; the prior's expected risk (this listener taps slower than 0.6 s) did not show on covered tracks, but the development taps were known when the hypothesis was written. Coverage is still the larger problem: on 10 of 27 tracks the tapped beat is not on the ladder at all (issue #41).
+- **Next (stage B, fixed in advance):** the one look at L, with R0 frozen. Before it: a code review of `refsel.py` and `stage_a.py` by the second assistant, a stage B script (checks H-B1 to H-B3, the L hash, the same C0 checks), and the owner's choice between running L now with the v1 ladder (then the next coverage candidate of #41 needs a new blind live set) or waiting for the next ladder candidate so that one look answers both. Nothing changes in `pts/` before stage B.
+- **Correction (same day, after a recount from `results.json`):** of the 10 verified tracks whose tapped beat is not on the ladder, **6** have an empty ladder (King Oliver 1923, the beach celebration, the claps, the 1923 blues, the krivo horo, the free voice) and **4** have a ladder without the tapped level (folk festival, taksim, tambura, jig); the outcome above said 7 and 3. No other number changes.
+
+#### C0.6 found too weak in review; C0.6b, 2026-12-12 (before the run)
+
+- **Review finding (second assistant):** C0.6 computed its periods for a nominal 5 ms step, but the onset envelope's real step is round(0.005 x sr) = 110 samples at 22 050 Hz (4.989 ms). Its "on frame" case (0.5 s) was 100.227 frames, so on and between frames were not what the check claimed. Its 2 s case was a grouping of 0.5 s beats, and every rule chose about 0.5 s there; it did not reproduce the sibling project's failure (a period read as its double). The review found no other defect: code hashes match the run, the counts and the selection of R0 recompute from `results.json`, R1 does use salience, the D3 cuts and P follow the protocol, and S-D4 is weak (B0 16 of 20) but implemented as planned.
+- **C0.6b (replaces C0.6; C0.6 and its result stay as history):** plain clicks without accent, whose period is a whole or a half number of envelope frames derived from the real step: 0.5 s (100 / 100.5 frames), 1 s (200 / 200.5; its double, 2 s, is inside the choice range, so this is the sibling project's failure mode in our range) and 2 s (400 / 399.5; its double, 4 s, is outside the choice range by construction, which is reported, not tested). It also checks that each lag is exactly whole or half. Pass: every rule chooses the same rung relative to the period in both versions (within 3%). R2 uses the tau0 fitted in stage A.
+- Run alone and once (`c06b.py`), synthetic only. If it fails, stage A's selection is not used for stage B until the cause is found; the real-data run is not repeated unless the cause touches the rules.
+- **C0.6b outcome:** run `20261212T185421Z-c06b-eff84733b33f` (code `eff8473`). **Passes.** The envelope step is 110 samples; every lag is exactly whole or half (100, 100.5, 200, 200.5, 400, 399.5 frames). Every rule chooses the period itself in all six signals (chosen / period = 1.000). In the 1 s case the double (2 s) is on the ladder in both versions and no rule chooses it, so the sibling project's failure does not occur here. Side observation: the ladder itself is not identical on and between frames (0.5 s: one rung on frame, a grouping at 1 s added between frames; 2 s: 4 s added between frames), but the choices are. Stage A's selection (R0) stands; the real-data run is not repeated.
+
+#### Correction to the C0.6b outcome, and C0.6c, 2026-12-12 (second review; before the run)
+
+- **Correction.** The C0.6b outcome above says that in the 1 s case "the double (2 s) is on the ladder in both versions and no rule chooses it". That is wrong, as the second assistant found in the saved result: on frame the ladder held only 0.99773 s; between frames it held 1.00023 and 2.00045 s, and 2.00045 s is outside the choice range (at most 2.0 s), so the rules again had a single rung to choose from. C0.6b's pass (same rung on and between frames) stands; its claim about the sibling project's failure mode does not. The original text is kept above.
+- **C0.6c:** the period is moved away from the border, 196 and 196.5 envelope frames (0.97778 and 0.98027 s; doubles 1.95556 and 1.96054 s), plain clicks (accent 1) and clicks with every 2nd one louder (accent 2). A variant is *testable* only if both the period and its double are in-range rungs in both versions; the check fails if no variant is testable. Pass: in every testable variant every rule chooses the period itself (within 3%), on and between frames. R2 uses stage A's tau0. Run alone and once (`c06c.py`), synthetic only.
+- **C0.6c outcome:** run `20261212T185636Z-c06c-dc3c11e1aa9b`. **Fails as pre-registered, because of the baseline B0, not because of a candidate.**
+  - Accent 1 is not testable: on frame the ladder holds only the period (0.97778 s), so the double is not a candidate there.
+  - Accent 2 is testable (period and double are in-range rungs in both versions). **R0, R1, P and R2 choose the period in both versions** (on frame 1.000, between frames 1.003). **B0 chooses the double between frames** (1.96055 s against a period of 0.98027 s; on frame it chooses the period). The ladder's seed, which is the old rule's single period (`envelope_periodicity`), is the double there, and the period enters the ladder only as a division (0.98277 s).
+  - So the sibling project's failure mode (a period split between envelope frames loses to its double, which falls on one frame) **exists in PTS's old single-period rule and therefore in the ladder's seed.** The reference-level rules recover from it here because the period is still on the ladder as a division.
+- **Decision (research lead), with the reason, for review:** the C0 rule says a failing check makes the run invalid. C0.6c was written to test the candidates' code; B0 is not new code but the frozen old rule, called unchanged. Its failure is a measured property of that rule, not an implementation error of this experiment. Therefore: stage A stays valid for the candidates; B0's stage A numbers stand as the measured behaviour of today's rule; R0 stays frozen for stage B. The failure is kept visible here, and C0.6c is to be read as "candidates pass, the baseline fails". If the second assistant or the owner reads the rule strictly (every rule must pass), stage A's selection would have to be set aside until the old rule is fixed; that reading is recorded as the alternative.
+- **New finding to follow up (not part of level-001):** the old rule's period, and the ladder's seed, can be the double of a pulse whose period falls between envelope frames. This may cost coverage on live music (issue #41) and wrong single periods elsewhere in the table. It needs its own step (a rule like "the shortest peak within a share of the best, with sub-frame interpolation", checked on synthetic on-frame and between-frame pulses and on the existing held-out sets); nothing in `pts/` is changed now.
+
+#### Protocol amendment after the C0.6c failure, 2026-12-12 (made after the result, before L is opened)
+
+- **Status, stated strictly (second assistant's review):** C0.6c **failed** under its pre-registered condition (every rule must choose the period). It is not renamed as passed. **Stage A's results are kept; C0.6c revealed a defect of B0. Continuing with R0 is proposed by a protocol amendment made after the result.** The research lead's earlier wording ("candidates pass, the baseline fails"; "stage A stays valid for the candidates") is superseded by this wording. That this defect lowers coverage on live music is a hypothesis, not a finding.
+- **The amendment (written after the C0.6c failure was seen; L has not been opened):**
+  - B0 is the measured comparison: today's rule, called unchanged, which may have known defects. The C0 requirements on rule behaviour (C0.4, C0.6b, C0.6c) apply to the candidate going to stage B (R0); B0's results in them are reported, not required.
+  - R0 stays the candidate with unchanged parameters (TAU0 = 0.6 s, width 1 octave, flag at 0.8, range 0.25 to 2.0 s, code `b38183c`, `refsel.rule_r0`).
+  - B0 is not fixed before stage B. Fixing it would change both the comparison and the ladder (the seed); that is a separate step.
+- The second assistant closed the technical review of stage A with this amendment.
+
+#### Stage B script, 2026-12-12 (written for review; not run; L not opened)
+
+- `experiments/2026-12-12_reference_level/stage_b.py`. Order, so that L is opened only after every check that does not need it:
+  1. C0 on synthetic signals: C0.4; C0.6b and C0.6c for R0 (required) and B0 (reported); stop if R0 fails any.
+  2. H-B3: fresh D4 families, seeds 9400 to 9419, same design as stage A; families with a flip-back, R0 against B0 + 1.
+  3. Only then L: SHA-256 of `taps.json` must equal `a70aee2bbdb88451a0bbcdf91ce99f90844c991394a622bb49b1d03b4a2a5aae`, and every excerpt must equal its key hash (C0.0); a mismatch stops the run.
+  4. Labels by `label()` of `experiments/2026-11-22_live_ladder/score_live.py`; the frozen v1 ladder (`pts/ladder.py`) on each excerpt; B0 and R0 chosen from it.
+  5. H-B1: R0's M1 >= 70% of covered verified tracks, and R0's M1 hits >= B0's. H-B2: R0's M2 hits >= B0's. Decision rule as pre-registered: all three hold, then `pts.ladder` gains a reported "reference level" field; otherwise nothing is adopted.
+  - Reported without a target: v1's coverage on L (the tapped beat on the ladder; this is check L's first ladder run), R1, P and R2 (stage A's tau0) on L, flags, misses, the ladders on the five "none" tracks.
+- It runs with the v1 ladder. If the owner chooses to wait for the next ladder candidate of #41, the script gets that candidate's ladder beside v1 before L is opened, under that candidate's own pre-registration.
+
+#### Stage B script, review fixes, 2026-12-12 (not run; L not opened)
+
+- **Stop order, added to the protocol before any run:** if H-B3 fails on the fresh synthetic families, adoption is already impossible; the run saves the synthetic result, records "nothing adopted", and stops **without opening L** (a valid outcome, not an invalid run). L is opened only if R0 passes its C0 behaviour checks and H-B3 holds.
+- **Strict C0 gates for R0:** `c06b_ok` and `c06c_ok` replace `candidate_part` (kept only for its old unit test). They require every expected case to be present, every lag exactly whole or half, at least one testable C0.6c variant, and R0's result in every testable variant; an empty or broken detail dictionary fails. Unit tests check this, including that B0 fails C0.6c as found.
+- **Synthetic evidence saved as in stage A:** every H-B3 signal (parameters, ladder, rung data) and, per rule and family, the snapped levels, flip-backs, empty and unrelated points and changes of the ladder's rung set.
+- Reviewer's notes accepted as recorded: the `key.json` fields of L match its generator code (checked without opening L); R1, P and R2 on L are reported without choosing a new winner (if one beats R0, that motivates a next study, not a replacement of the candidate); the owner's agreement to stage A does not extend to opening L.
+
+#### Owner's decision on check L, 2026-12-12
+
+- Asked when check L should be spent (now, with the v1 ladder, or with the next ladder candidate of issue #41), the owner answered **"Wait for #41"**. Stage B is therefore not run now. L stays sealed until the next ladder candidate of #41 is frozen; one run will then answer both coverage (that candidate's pre-registration) and the reference-level choice (R0, frozen at `b38183c`, with the stage B checks as amended). The stage B script (`20e043d`) will get that candidate's ladder beside v1 before L is opened, under the new candidate's own pre-registration; the second assistant's review of the script is to be closed on that version.
+
+### 2026-12-12-ladder-005: ladder v4 — H kept, the harmonic-change seed dropped, a sub-frame seed, free-rhythm negatives in development (issue #41; draft)
+
+- **State:** **draft pre-registration**, written on 2026-12-12 before any code of v4 exists. Nothing has been run for it. It waits for the second assistant's review and the owner's agreement. No counted run before both; no heavy run while another project's long run is going; daytime only.
+- **Owner:** Claude (research lead). **Previous steps:** 2026-11-27-ladder-diag-001 (causes), ladder-002 (v2, not adopted), ladder-004 (v3, not adopted: F failed), 2026-12-12-level-001 (C0.6c: the seed doubles a period that falls between envelope frames; R0 frozen; stage B waits for this step).
+- **Prior work checked in the registry (2026-12-12):** the ladder rows of PTS (ladder-001 to -004, level-001); PHARMAKON note 25 (tempo octave, synthetic only); the private sibling project's bar-period rule (the split-peak case behind C0.6c). Nothing here repeats an experiment.
+
+#### Question and what is new
+
+- **Question:** can a ladder that keeps v1's levels and adds only parts with no false ladders of their own put more tapped beats on the ladder of new live recordings, without false ladders on free rhythm?
+- **What is new against ladder-004:** (1) the `harmonic_change` seed path is removed (it caused 4 of the 6 diagnosed F false ladders and both dev false ladders); (2) free-rhythm event trains are in the **development** negatives, so the constraint that missed V's failure in ladder-004 now sees it; (3) a new component D for the seed's doubling between frames; (4) the one look at check L also answers level-001 stage B.
+
+#### Components (code in a new folder `experiments/2026-12-1x_ladder_v4/`; `pts/ladder.py` untouched until the decision)
+
+v4 = v1 first, as in ladder-004: every level v1 reports is kept; each added level names the component that added it.
+
+- **H (kept, not re-tuned):** the smoothed halves rule of ladder-004 at its frozen setting (SM = 0.02, Z_HALF = 2.5). On every set H gave no false ladder of its own (ladder-004 diagnosis).
+- **D, sub-frame seed (new):** v1's seed rule (`pick_period` with the comb over 4 multiples and the shortest peak within 0.9 of the best) scores the comb at integer lags. When the period lies between envelope frames, its peak is split and its multiples drift by m/2 frames, while the double lands on whole frames and wins (C0.6c). D scores the same comb at sub-frame lags: each candidate peak is first refined by parabolic interpolation, and the comb reads the autocorrelation at m x (refined lag), m = 1 to 4, by linear interpolation. The rule (0.9 of the best, shortest first) and the confirmation are unchanged. D applies to the seed only and only where it changes the seed; the old seed is then still tested and kept if it is confirmed (v1 first).
+- **Fv, fine spectral flux seed (optional arm):** ladder-004's V path (a) only (STFT 2048, hop 5 ms, compressed magnitude, rise over a 3-bin maximum of the previous frame, 80 Hz to 5 kHz), consulted only where the ladder is still empty. In ladder-004 it added Lex's claps on development (with H) and caused one of the six diagnosed F false ladders (39.3 BPM).
+- **Dropped and recorded:** V's `harmonic_change` path; S (sparse event train; dropped by ladder-004's rule; its one dev false ladder); G (grouping by timbre pattern; no dev gain).
+
+#### Development data (selection only; all inspected or new and declared development now)
+
+- The ladder-004 development sets: dev click trains 7000 to 7599, J 8000 to 8299, dev grooves 0 to 199, dev negatives 2000 to 2119, generators 7600 to 7999, live set 1 (16 labelled excerpts; `track_11` restored by hash on 2026-12-12).
+- Sets of ladder-004's held-out run, seen once and development from now on: N seeds 4000 to 4119 and **F seeds 4200 to 4319** (free rhythm).
+- **New development free-rhythm negatives:** seeds 4400 to 4519 (`generators.free_rhythm` of ladder-004, never generated).
+- **New development between-frames pulses:** seeds 4600 to 4799: click trains and grooves (the level-001 D4 instruments) whose beat lies on a whole, a half or a random fraction of an envelope frame, 40 to 200 BPM, accents every 1, 2 or 3 beats, jitter 0 to 2%.
+
+#### Arms, constraints and selection (fixed now)
+
+- **Arms:** A0 = v1 + H; A1 = v1 + H + D; A2 = v1 + H + Fv; A3 = v1 + H + D + Fv. v1 is reported beside them.
+- **Constraints on development (each arm):** dev grooves coverage >= 0.95, median size <= 5, meter >= 0.70 and above the baseline; at most 2 of 120 dev negatives (2000 to 2119) non-empty; **at most 4 of the 240 free-rhythm dev negatives (4200 to 4319 and 4400 to 4519) non-empty**; no dev live track lost against v1 (true by construction; checked).
+- **Selection rule:** among the arms that meet every constraint, the one with the most dev live tracks with the tapped beat on the ladder; then the most synthetic dev signals with the beat on the ladder (clicks, J, the generators, the between-frames pulses); then fewer parts (A0, A1, A2, A3). If no arm meets the constraints, the step ends here as a negative result and L stays sealed. The chosen arm is frozen and committed before any held-out run.
+
+#### Held-out checks, one run after the freeze, v1 beside v4 (order fixed so that L is opened last)
+
+- **R, regression** (sets seen before): ladder-001's S1 to S4 on the final grooves 50000 to 50199, `holdout_b`, the 2026-11-12 negatives and the 12 tapped tracks.
+- **N2, fresh negatives:** seeds 5000 to 5119, the six families of 2026-11-12 in turn; v4 non-empty on at most 6 of 120.
+- **F2, fresh free-rhythm negatives:** seeds 5200 to 5319 (`generators.free_rhythm`); v4 non-empty on at most 6 of 120.
+- **B2, fresh between-frames pulses** (only if D is selected): seeds 5600 to 5799, the dev design; the beat on the ladder in at least 95%, and the seed is the beat or a confirmed level of v1's ladder, not a double absent from it, in at least as many signals as v1.
+- **If R, N2, F2 (and B2) all hold, then L**, in the same run: the `taps.json` and excerpt hashes are checked first; v1 and v4 run once on each of the 18 excerpts.
+  - **H4:** on the 13 verified tracks, v4 puts the tapped beat on the ladder on at least 2 more tracks than v1 and loses none;
+  - **H5:** v4's ladder is empty on both unmetred controls;
+  - **level-001 stage B, in the same run** (its script and amended checks): R0 frozen at `b38183c` chooses on the ladder that `pts` will hold after this step's decision (v4 if adopted, else v1); B0 beside it. Both ladders' results are reported.
+- **If R, N2 or F2 (or B2) fails:** v4 is not adopted, and **the run stops before L**. L stays sealed, and whether to spend it on level-001 stage B with v1 alone goes back to the owner.
+- **Decision rule:** v4's components go into `pts/ladder.py` only if R, N2, F2 (B2 if D is selected), H4 and H5 all hold. If only H4 or H5 fails, v4 stays an experiment; L is development data from then on, and the next live candidate needs a new blind set.
+
+#### Validity checks (C0)
+
+- C0.1: with every component off, v4 equals `pts.ladder.ladder` on the dev grooves and the dev live excerpts (bitwise in levels).
+- C0.2: v4 keeps every v1 level on every signal of every set (a unit test, then checked in each run).
+- C0.3: the input hashes (live set 1 excerpts against their key; L as above).
+- C0.4: D on the level-001 C0.6b and C0.6c signals chooses the period, not the double, on and between frames; on whole-frame signals D's seed equals v1's within 0.5%.
+- C0.5: no path under `tapping_live2` or `material/live2` is opened before the L stage (guard as in level-001).
+- A failed C0 check makes a run invalid; it is kept, the cause is found, and no metric is read from it.
+
+#### Limits known before the run
+
+- One tapper; 13 verified tracks show only large effects (as in ladder-004).
+- The dev live set is small and used for selection, so the dev gain is optimistic.
+- H was frozen on ladder-004's development; keeping it here is not a fresh selection, and its held-out behaviour on F2 is the first test of H alone on free rhythm.
+- D is new code in the seed, the most used part of the ladder; R and C0.4 guard against regressions.
+
+#### Cost
+
+- Development sweep: 4 arms on about 2,100 signals, estimated 60 to 100 minutes in one process (ladder-004: 82 minutes for 9 arms on 1,636 signals, most of them cheaper than this). Held-out run: about 20 to 30 minutes, plus a few minutes for L. Code and unit tests first, in a separate sitting.
+
+#### Clarification 1 to ladder-005, 2026-12-12 (after the second assistant's review; nothing run)
+
+- **1. R0 on v1 and on v4 are fixed separately, with a joint rule; L does not choose the base afterwards.** The draft let v4's adoption on L choose the ladder on which R0 is judged. Replaced by:
+  - **B-v1:** level-001 stage B as amended (H-B1, H-B2, H-B3) with R0 and B0 on the v1 ladder;
+  - **B-v4:** the same hypotheses, with R0 and B0 on the v4 ladder (B0 = v1's seed in both, today's rule);
+  - **joint rule, fixed now:** (a) v4 adopted and B-v4 holds: `pts` gets v4 and the reference-level field; (b) v4 adopted and B-v4 fails: `pts` gets v4 and **no** reference-level field, whatever B-v1 shows (R0 is not validated on the ladder `pts` would hold); (c) v4 not adopted and B-v1 holds: `pts` keeps v1 and gets the reference-level field; (d) v4 not adopted and B-v1 fails: nothing is adopted. Both B-v1 and B-v4 are always reported. No case picks the better of the two after seeing L.
+- **2. D, specified exactly** (a testable hypothesis, not a claimed fix):
+  - candidates: the integer local maxima of the autocorrelation in [tau_lo, tau_hi), as in `pick_period`;
+  - refined lag of a candidate p: lambda = p + delta, delta the parabolic shift from r[p - 1], r[p], r[p + 1] (zero if the parabola is not concave), **clipped to [-0.5, 0.5]**;
+  - comb score at lambda: for m = 1 to 4, the centre is c_m = round(m x lambda) and the value is the **maximum of r over c_m - 1 to c_m + 1**; the ±1-frame window of `comb_score` is kept, only its centre moves from m x p to round(m x lambda). No point interpolation of r;
+  - a multiple whose window does not fit in r (c_m + 1 >= len(r)) ends the comb there, and the score is the mean of the multiples that fit (as `comb_score` does); r has the same length as in `envelope_periodicity`;
+  - the choice rule is unchanged: the shortest candidate whose score is at least 0.9 of the best; its period is lambda / fs (a refined lag may lie up to half a frame past tau_hi x fs; it is kept);
+  - whether this removes the doubling of C0.6c is what C0.4 and B2 test.
+- **3. How the ladders are combined, and B2 counted separately.**
+  - v1's ladder is computed first, unchanged. **B0's seed is always v1's seed.**
+  - D's seed s_D is computed beside v1's seed s_1. If s_D is within 3% of s_1, nothing changes. Otherwise s_D is added as a level if it passes v1's confirmation or H and is not within 3% of a level already on the ladder; divisions and groupings are then searched from s_D (v1's rule first, then H), and each new level is added only if it is not within 3% of an existing level. Near-equal levels (within 3%) are merged by keeping the level already there (v1's first, then the earlier-added).
+  - If v1's ladder is empty and s_D is confirmed, s_D becomes the seed (role "seed", component "D"); Fv is consulted only if the ladder is still empty after v1, H and D.
+  - **v4's seed** for B2 is s_D if it was added or became the seed, else s_1.
+  - **B2, three counts, thresholds fixed now:** (i) the beat on v4's ladder (within 3%) in at least 95% of the pulses; (ii) v4's seed equals the beat (within 3%) in at least as many pulses as v1's seed; (iii) v4's seed is the double of the beat (within 3%) in **fewer** pulses than v1's seed if v1 has any such case, and in none if v1 has none. All three must hold. The "confirmed level of v1" allowance of the draft is withdrawn: a wrong double can be confirmed.
+- **4. Every check that does not need L comes before it.** Order of the held-out run: C0 checks → level-001's R0 behaviour checks (C0.4, C0.6b, C0.6c, strict gates of `stage_b.py`) and H-B3 on fresh families 9400 to 9419 (for B-v1 and B-v4) → R → N2 → F2 → B2 (if D) → L. **Any failure before L stops the run with L sealed**, and the next decision goes back to the owner.
+- **Reviewer's non-blocking notes, accepted:** 4/240 on development against 6/120 held out is a stricter selection bound and a looser test bound chosen in advance, not a guaranteed false-alarm rate. H is kept at its frozen setting; that no false ladder of its own was found before does not prove it has none, and F2 and the new development negatives test exactly that.
+- **Cost, as the reviewer counted:** about 1 h 20 min to 2 h 10 min of computation, plus a few minutes for L; code, tests and fixes come on top.
+
+#### Clarification 2 to ladder-005, 2026-12-12 (second review; nothing run)
+
+- **Contradiction found by the reviewer:** in the C0.6c case the right period is already on v1's ladder as a division of the doubled seed. Under clarification 1, D's seed s_D would not be added (a level within 3% exists), so "v4's seed" would stay the doubled s_1, B2 would not count D's correction, and the search from s_D would not run.
+- **Replaced by:**
+  - D's choice is kept on its own: **s_D is v4's D-seed whenever it is confirmed (v1's confirmation or H)**, whether or not a level within 3% is already on the ladder. A match with an existing level only removes the duplicate (the existing level is kept as the rung); it does not cancel D's choice.
+  - The search for divisions and groupings from s_D (v1's rule first, then H) **always runs when s_D is confirmed and differs from s_1 by more than 3%**; each level it finds is added only if not within 3% of an existing level.
+  - The run saves, per signal, v1's seed, D's seed (confirmed or not) and the list of levels each component added.
+  - **B2 judges D's confirmed seed** (counts ii and iii), even when its rung was already on the ladder; where s_D is not confirmed, v4's seed for B2 is s_1. Count (i) judges v4's ladder.
+  - **B0 still uses v1's seed s_1** everywhere (level-001 and B2's comparison).
+- With this, the second assistant sees no obstacle to closing the plan review. No new method or run was needed for the change.
+
+#### Redaction before publication, 2026-12-12
+
+- Before the public export, three files of level-001 held local paths: the `opened_files` list of stage A's `results.json` (absolute paths of the repository, the tapping folders and the metro stems), the crash traceback in the console of the crashed run (the Python package folder), and one unit-test string with a drive path. The paths were replaced by placeholders (`<repo>`, `<PTS_data>`, `<metro stems>`, `<python site-packages>`) and the test string by a neutral drive; the meaning is unchanged (C0.3 still shows no path into check L). The unredacted files remain in the local history (commit `8bb7789` and before).
+- The export tool's scan matched a Windows user-folder path only when written with single backslashes, not in its JSON-escaped form (doubled backslashes) or with forward slashes; both forms are now caught too (internal tool, not exported).

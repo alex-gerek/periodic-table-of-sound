@@ -1,0 +1,141 @@
+{
+ "passed": true,
+ "step_samples": 110.0,
+ "step_s": 0.004988662131519274,
+ "0.5 s, on frame": {
+  "period_s": 0.4988662131519274,
+  "lag_frames": 100.0,
+  "lag_exact": true,
+  "ladder_s": [
+   0.49887
+  ],
+  "chosen_over_period": {
+   "B0": 1.000004245057137,
+   "R0": 1.000004245057137,
+   "R1": 1.000004245057137,
+   "P": 1.000004245057137,
+   "R2": 1.000004245057137
+  }
+ },
+ "0.5 s, between frames": {
+  "period_s": 0.501360544217687,
+  "lag_frames": 100.5,
+  "lag_exact": true,
+  "ladder_s": [
+   0.50136,
+   1.00272
+  ],
+  "chosen_over_period": {
+   "B0": 1.0000016680862636,
+   "R0": 1.0000016680862636,
+   "R1": 1.0000016680862636,
+   "P": 1.0000016680862636,
+   "R2": 1.0000016680862636
+  }
+ },
+ "0.5 s same rung": {
+  "B0": true,
+  "R0": true,
+  "R1": true,
+  "P": true,
+  "R2": true
+ },
+ "0.5 s double chosen": {
+  "B0": false,
+  "R0": false,
+  "R1": false,
+  "P": false,
+  "R2": false
+ },
+ "1 s, on frame": {
+  "period_s": 0.9977324263038548,
+  "lag_frames": 200.0,
+  "lag_exact": true,
+  "ladder_s": [
+   0.99773
+  ],
+  "chosen_over_period": {
+   "B0": 1.0000023666500695,
+   "R0": 1.0000023666500695,
+   "R1": 1.0000023666500695,
+   "P": 1.0000023666500695,
+   "R2": 1.0000023666500695
+  }
+ },
+ "1 s, between frames": {
+  "period_s": 1.0002267573696144,
+  "lag_frames": 200.49999999999997,
+  "lag_exact": true,
+  "ladder_s": [
+   1.00023,
+   2.00045
+  ],
+  "chosen_over_period": {
+   "B0": 0.9999990417916543,
+   "R0": 0.9999990417916543,
+   "R1": 0.9999990417916543,
+   "P": 0.9999990417916543,
+   "R2": 0.9999990417916543
+  }
+ },
+ "1 s same rung": {
+  "B0": true,
+  "R0": true,
+  "R1": true,
+  "P": true,
+  "R2": true
+ },
+ "1 s double chosen": {
+  "B0": false,
+  "R0": false,
+  "R1": false,
+  "P": false,
+  "R2": false
+ },
+ "2 s, on frame": {
+  "period_s": 1.9954648526077097,
+  "lag_frames": 400.0,
+  "lag_exact": true,
+  "ladder_s": [
+   1.99547
+  ],
+  "chosen_over_period": {
+   "B0": 1.000001259886795,
+   "R0": 1.000001259886795,
+   "R1": 1.000001259886795,
+   "P": 1.000001259886795,
+   "R2": 1.000001259886795
+  }
+ },
+ "2 s, between frames": {
+  "period_s": 1.9929705215419502,
+  "lag_frames": 399.5,
+  "lag_exact": true,
+  "ladder_s": [
+   1.99297,
+   3.98595
+  ],
+  "chosen_over_period": {
+   "B0": 1.0000016676790515,
+   "R0": 1.0000016676790515,
+   "R1": 1.0000016676790515,
+   "P": 1.0000016676790515,
+   "R2": 1.0000016676790515
+  }
+ },
+ "2 s same rung": {
+  "B0": true,
+  "R0": true,
+  "R1": true,
+  "P": true,
+  "R2": true
+ },
+ "2 s double chosen": {
+  "B0": false,
+  "R0": false,
+  "R1": false,
+  "P": false,
+  "R2": false
+ },
+ "R2_tau0_s": 0.6727171322029717
+}

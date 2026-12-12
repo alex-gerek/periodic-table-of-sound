@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "<repo>\experiments\runlog.py", line 88, in run_folder
+    yield run
+  File "<repo>\experiments\2026-12-12_reference_level\stage_a.py", line 243, in main
+    x, sr, full, fsr = source(T, tr)
+                       ~~~~~~^^^^^^^
+  File "<repo>\experiments\2026-12-12_reference_level\stage_a.py", line 141, in source
+    x, sr = sf.read(tr["excerpt"])
+            ~~~~~~~^^^^^^^^^^^^^^^
+  File "<repo>\experiments\2026-12-12_reference_level\stage_a.py", line 53, in _g_read
+    return _sf_read(file, *a, **k)
+  File "<python site-packages>\soundfile.py", line 313, in read
+    with SoundFile(file, 'r', samplerate, channels,
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   subtype, endian, format, closefd) as f:
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python site-packages>\soundfile.py", line 708, in __init__
+    self._file = self._open(file, mode_int, closefd)
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python site-packages>\soundfile.py", line 1296, in _open
+    raise LibsndfileError(err, prefix=f"Error opening {self.name!r}: ")
+soundfile.LibsndfileError: Error opening 'D:/PTS_data/tapping_live\\audio\\track_11.wav': Format not recognised.

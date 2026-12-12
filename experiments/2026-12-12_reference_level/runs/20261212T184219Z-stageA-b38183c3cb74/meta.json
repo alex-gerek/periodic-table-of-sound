@@ -1,0 +1,27 @@
+{
+ "run_id": "20261212T184219Z-stageA-b38183c3cb74",
+ "label": "stageA",
+ "started_utc": "2026-12-12T18:42:19.845211+00:00",
+ "revision": "b38183c3cb74",
+ "local_changes": false,
+ "diff_sha256": null,
+ "command": [
+  "stage_a.py"
+ ],
+ "python": "3.14.3",
+ "numpy": "2.4.2",
+ "code_sha256": {
+  "checks.py": "0a571868dc0ded5670c42e8667e4a6555857281366ab9af279d357cfc16b25f0",
+  "refsel.py": "a0baa898f05c2c5d23235e1a47f4ef17afe52c4698e24102717b1fe2a4289410",
+  "stage_a.py": "e53207ecd802ab7a4217a15edecdecd9ffccc0b88e6c0f4138718c22a1b91f48",
+  "synth.py": "36d7957d2a8783e68d8ba8971762c225ef0ecb43b31f41701a3f21f8b92e286f",
+  "test_refsel.py": "b9a5e4a5b94d57fe8c61c915f3041deaab927400e3e65a8a48ca4e0ec6ecf77d"
+ },
+ "pts_env": {
+  "PTS_LIVE_TAPPING_DIR": "cae05ce0776ddf78",
+  "PTS_METRO_STEMS": "ea41d9eb691472f7",
+  "PTS_TAPPING_DIR": "ec5477b6a44053d1"
+ },
+ "outcome": "completed",
+ "ended_utc": "2026-12-12T18:50:06.697118+00:00"
+}
