@@ -1,0 +1,111 @@
+{
+ "passed": false,
+ "details": {
+  "step_samples": 110.0,
+  "accent 1, on frame": {
+   "period_s": 0.9777777777777777,
+   "lag_frames": 196.0,
+   "lag_exact": true,
+   "rungs_in_range_s": [
+    0.97778
+   ],
+   "candidates": {
+    "period": true,
+    "double": false
+   },
+   "chosen_over_period": {
+    "B0": 1.0000024190366559,
+    "R0": 1.0000024190366559,
+    "R1": 1.0000024190366559,
+    "P": 1.0000024190366559,
+    "R2": 1.0000024190366559
+   }
+  },
+  "accent 1, between frames": {
+   "period_s": 0.9802721088435374,
+   "lag_frames": 196.5,
+   "lag_exact": true,
+   "rungs_in_range_s": [
+    1.96055,
+    0.98028
+   ],
+   "candidates": {
+    "period": true,
+    "double": true
+   },
+   "chosen_over_period": {
+    "B0": 1.0000032171354016,
+    "R0": 1.0000032171354016,
+    "R1": 1.0000032171354016,
+    "P": 1.0000032171354016,
+    "R2": 1.0000032171354016
+   }
+  },
+  "accent 1 testable (period and double in range, both versions)": false,
+  "accent 2, on frame": {
+   "period_s": 0.9777777777777777,
+   "lag_frames": 196.0,
+   "lag_exact": true,
+   "rungs_in_range_s": [
+    1.95556,
+    0.97778
+   ],
+   "candidates": {
+    "period": true,
+    "double": true
+   },
+   "chosen_over_period": {
+    "B0": 1.000002398031484,
+    "R0": 1.000002398031484,
+    "R1": 1.000002398031484,
+    "P": 1.000002398031484,
+    "R2": 1.000002398031484
+   }
+  },
+  "accent 2, between frames": {
+   "period_s": 0.9802721088435374,
+   "lag_frames": 196.5,
+   "lag_exact": true,
+   "rungs_in_range_s": [
+    1.96055,
+    0.98277
+   ],
+   "candidates": {
+    "period": true,
+    "double": true
+   },
+   "chosen_over_period": {
+    "B0": 2.00000247667063,
+    "R0": 1.0025445292620865,
+    "R1": 1.0025445292620865,
+    "P": 1.0025445292620865,
+    "R2": 1.0025445292620865
+   }
+  },
+  "accent 2 testable (period and double in range, both versions)": true,
+  "accent 2 result": {
+   "B0": {
+    "same_rung": false,
+    "period_not_double": false
+   },
+   "R0": {
+    "same_rung": true,
+    "period_not_double": true
+   },
+   "R1": {
+    "same_rung": true,
+    "period_not_double": true
+   },
+   "P": {
+    "same_rung": true,
+    "period_not_double": true
+   },
+   "R2": {
+    "same_rung": true,
+    "period_not_double": true
+   }
+  },
+  "testable_variants": 1,
+  "R2_tau0_s": 0.6727171322029717
+ }
+}

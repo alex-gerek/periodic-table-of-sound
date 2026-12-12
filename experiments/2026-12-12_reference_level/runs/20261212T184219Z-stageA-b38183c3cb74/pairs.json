@@ -1,0 +1,584 @@
+[
+ {
+  "set": "D1",
+  "id": "track_01",
+  "name": "metro",
+  "A": [
+   39.492,
+   69.49199999999999
+  ],
+  "B": [
+   69.49199999999999,
+   99.49199999999999
+  ],
+  "music": [
+   0.0,
+   131.64
+  ],
+  "source": "drum stem"
+ },
+ {
+  "set": "D1",
+  "id": "track_02",
+  "name": "tempo_120_4-4",
+  "A": [
+   59.94,
+   89.94
+  ],
+  "B": [
+   89.94,
+   119.94
+  ],
+  "music": [
+   0.0,
+   199.8
+  ],
+  "source": "drum stem"
+ },
+ {
+  "set": "D1",
+  "id": "track_03",
+  "name": "pure_voltage",
+  "A": [
+   44.088,
+   74.088
+  ],
+  "B": [
+   74.088,
+   104.088
+  ],
+  "music": [
+   0.0,
+   146.96
+  ],
+  "source": "drum stem"
+ },
+ {
+  "set": "D1",
+  "id": "track_04",
+  "name": "tempo_140_4-4",
+  "A": [
+   42.276,
+   72.27600000000001
+  ],
+  "B": [
+   72.27600000000001,
+   102.27600000000001
+  ],
+  "music": [
+   0.0,
+   140.92
+  ],
+  "source": "drum stem"
+ },
+ {
+  "set": "D1",
+  "id": "track_05",
+  "name": "meter_6-8_retake",
+  "A": [
+   44.64,
+   74.64
+  ],
+  "B": [
+   74.64,
+   104.64
+  ],
+  "music": [
+   0.0,
+   148.80002083333332
+  ],
+  "source": "drum stem"
+ },
+ {
+  "set": "D1",
+  "id": "track_06",
+  "name": "tempo_174_4-4",
+  "A": [
+   37.716,
+   67.71600000000001
+  ],
+  "B": [
+   67.71600000000001,
+   97.71600000000001
+  ],
+  "music": [
+   0.0,
+   125.72
+  ],
+  "source": "drum stem"
+ },
+ {
+  "set": "D1",
+  "id": "track_07",
+  "name": "tempo_100_4-4",
+  "A": [
+   28.464,
+   58.464
+  ],
+  "B": [
+   58.464,
+   88.464
+  ],
+  "music": [
+   0.0,
+   94.88
+  ],
+  "source": "drum stem"
+ },
+ {
+  "set": "D1",
+  "id": "track_08",
+  "name": "gravity",
+  "A": [
+   84.6,
+   114.6
+  ],
+  "B": [
+   114.6,
+   144.6
+  ],
+  "music": [
+   0.0,
+   282.0
+  ],
+  "source": "drum stem"
+ },
+ {
+  "set": "D1",
+  "id": "track_09",
+  "name": "meter_3-4",
+  "A": [
+   43.44,
+   73.44
+  ],
+  "B": [
+   73.44,
+   103.44
+  ],
+  "music": [
+   0.0,
+   144.8
+  ],
+  "source": "drum stem"
+ },
+ {
+  "set": "D1",
+  "id": "track_10",
+  "name": "tempo_080_4-4_retake",
+  "A": [
+   59.892,
+   89.892
+  ],
+  "B": [
+   89.892,
+   119.892
+  ],
+  "music": [
+   0.0,
+   199.64
+  ],
+  "source": "drum stem"
+ },
+ {
+  "set": "D1",
+  "id": "track_11",
+  "name": "tempo_160_4-4",
+  "A": [
+   58.908,
+   88.908
+  ],
+  "B": [
+   88.908,
+   118.908
+  ],
+  "music": [
+   0.0,
+   196.36
+  ],
+  "source": "drum stem"
+ },
+ {
+  "set": "D1",
+  "id": "track_12",
+  "name": "meter_6-8",
+  "A": [
+   53.508,
+   83.50800000000001
+  ],
+  "B": [
+   83.50800000000001,
+   113.50800000000001
+  ],
+  "music": [
+   0.0,
+   178.36
+  ],
+  "source": "drum stem"
+ },
+ {
+  "set": "D1",
+  "id": "track_13",
+  "name": "tempo_080_4-4",
+  "A": [
+   59.088,
+   89.088
+  ],
+  "B": [
+   89.088,
+   119.088
+  ],
+  "music": [
+   0.0,
+   196.96
+  ],
+  "source": "drum stem"
+ },
+ {
+  "set": "D2",
+  "id": "track_01",
+  "name": "391806__martineerok__folkfestival-indoors.wav",
+  "A": [
+   56.894,
+   86.894
+  ],
+  "B": [
+   86.894,
+   116.894
+  ],
+  "music": [
+   20.0,
+   189.648
+  ],
+  "source": "full recording"
+ },
+ {
+  "set": "D2",
+  "id": "track_02",
+  "name": "king-oliver_working-man-blues_1923.flac",
+  "A": [
+   55.141,
+   85.14099999999999
+  ],
+  "B": [
+   85.14099999999999,
+   115.14099999999999
+  ],
+  "music": [
+   0.0,
+   183.80273958333333
+  ],
+  "source": "full recording"
+ },
+ {
+  "set": "D2",
+  "id": "track_03",
+  "name": "651551__kevp888__voc_220924-2106-1_fr_bagpipes.wav",
+  "A": [
+   71.395,
+   101.395
+  ],
+  "B": [
+   101.395,
+   131.39499999999998
+  ],
+  "music": [
+   0.0,
+   237.98202083333334
+  ],
+  "source": "full recording"
+ },
+ {
+  "set": "D2",
+  "id": "track_04",
+  "name": "171092__ondrosik__body_rhythm.wav",
+  "A": [
+   66.697,
+   96.697
+  ],
+  "B": [
+   96.697,
+   126.697
+  ],
+  "music": [
+   0.0,
+   222.32462585034014
+  ],
+  "source": "full recording"
+ },
+ {
+  "set": "D2",
+  "id": "track_05",
+  "name": "451425__kyles__ganpati-celebration-on-beach-night-singing-clapping-walking-around-perspective-changes-india.flac",
+  "A": [
+   95.796,
+   125.796
+  ],
+  "B": [
+   125.796,
+   155.796
+  ],
+  "music": [
+   0.0,
+   319.319
+  ],
+  "source": "full recording"
+ },
+ {
+  "set": "D2",
+  "id": "track_06",
+  "name": "486407__martineerok__ottoman-taksim-music-soundcheck.wav",
+  "A": [
+   29.894,
+   59.894
+  ],
+  "B": [
+   59.894,
+   89.894
+  ],
+  "music": [
+   0.0,
+   99.64810416666667
+  ],
+  "source": "full recording"
+ },
+ {
+  "set": "D2",
+  "id": "track_07",
+  "name": "173210__felixblume__a-young-girl-singing-while-crushing-millet-in-africa-mali.wav",
+  "A": [
+   18.084,
+   48.084
+  ],
+  "B": null,
+  "music": [
+   0.0,
+   60.28025
+  ],
+  "source": "full recording"
+ },
+ {
+  "set": "D2",
+  "id": "track_08",
+  "name": "185552__rtb45__brass-wedding-band-china.wav",
+  "A": [
+   122.894,
+   152.894
+  ],
+  "B": [
+   152.894,
+   182.894
+  ],
+  "music": [
+   0.0,
+   409.64643990929704
+  ],
+  "source": "full recording"
+ },
+ {
+  "set": "D2",
+  "id": "track_09",
+  "name": "276887__christopherbrooks__violin-improv.wav",
+  "A": [
+   6.25,
+   36.25
+  ],
+  "B": null,
+  "music": [
+   0.0,
+   36.75
+  ],
+  "source": "full recording"
+ },
+ {
+  "set": "D2",
+  "id": "track_10",
+  "name": "lex_claps_only.wav",
+  "A": [
+   28.103,
+   58.103
+  ],
+  "B": [
+   58.103,
+   88.10300000000001
+  ],
+  "music": [
+   7.0,
+   93.67533333333333
+  ],
+  "source": "full recording"
+ },
+ {
+  "set": "D2",
+  "id": "track_11",
+  "name": "812937__zachrau__school-marching-band-in-central-america.wav",
+  "A": [
+   15.348,
+   45.348
+  ],
+  "B": null,
+  "music": [
+   0.0,
+   51.16002267573696
+  ],
+  "source": "full recording"
+ },
+ {
+  "set": "D2",
+  "id": "track_12",
+  "name": "nork_tin-root-blues_1923.flac",
+  "A": [
+   54.256,
+   84.256
+  ],
+  "B": [
+   84.256,
+   114.256
+  ],
+  "music": [
+   0.0,
+   180.85340625
+  ],
+  "source": "full recording"
+ },
+ {
+  "set": "D2",
+  "id": "track_13",
+  "name": "tsalapishko_krivo_horo_gerganov.ogg",
+  "A": [
+   66.022,
+   96.022
+  ],
+  "B": [
+   96.022,
+   126.022
+  ],
+  "music": [
+   0.0,
+   220.07437641723357
+  ],
+  "source": "full recording"
+ },
+ {
+  "set": "D2",
+  "id": "track_14",
+  "name": "110333__tomlija__traditional-eastern-instrument-macedonian-tambura-improvisation-played-by-boris-todorovic.aiff",
+  "A": [
+   49.911,
+   79.911
+  ],
+  "B": [
+   79.911,
+   109.911
+  ],
+  "music": [
+   0.0,
+   166.370125
+  ],
+  "source": "full recording"
+ },
+ {
+  "set": "D2",
+  "id": "track_15",
+  "name": "772213__kevp888__241130_153241_fr_marching_band_outdoor.wav",
+  "A": [
+   74.562,
+   104.562
+  ],
+  "B": [
+   104.562,
+   134.562
+  ],
+  "music": [
+   0.0,
+   248.53954166666668
+  ],
+  "source": "full recording"
+ },
+ {
+  "set": "D2",
+  "id": "track_16",
+  "name": "lex_voice_claps.wav",
+  "A": [
+   27.994,
+   57.994
+  ],
+  "B": [
+   57.994,
+   87.994
+  ],
+  "music": [
+   4.0,
+   93.31266666666667
+  ],
+  "source": "full recording"
+ },
+ {
+  "set": "D2",
+  "id": "track_17",
+  "name": "819225__studioste__irish-trad-music-navvy-on-the-shore-fast.wav",
+  "A": [
+   9.013,
+   39.013
+  ],
+  "B": null,
+  "music": [
+   0.0,
+   39.513416666666664
+  ],
+  "source": "full recording"
+ },
+ {
+  "set": "D2",
+  "id": "track_18",
+  "name": "755187__kevp888__240815_140056_fr_marching_band_in_metzerral.wav",
+  "A": [
+   64.758,
+   94.758
+  ],
+  "B": [
+   94.758,
+   124.758
+  ],
+  "music": [
+   0.0,
+   215.86045833333333
+  ],
+  "source": "full recording"
+ },
+ {
+  "set": "D2",
+  "id": "track_19",
+  "name": "lex_voice_free.wav",
+  "A": [
+   28.391,
+   58.391
+  ],
+  "B": [
+   58.391,
+   88.39099999999999
+  ],
+  "music": [
+   8.0,
+   94.63533333333334
+  ],
+  "source": "full recording"
+ },
+ {
+  "set": "D2",
+  "id": "track_20",
+  "name": "nork_da-da-strain_1923.flac",
+  "A": [
+   45.666,
+   75.666
+  ],
+  "B": [
+   75.666,
+   105.666
+  ],
+  "music": [
+   0.0,
+   152.21873958333333
+  ],
+  "source": "full recording"
+ }
+]

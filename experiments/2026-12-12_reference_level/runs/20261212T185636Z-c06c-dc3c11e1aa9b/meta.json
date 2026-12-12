@@ -1,0 +1,25 @@
+{
+ "run_id": "20261212T185636Z-c06c-dc3c11e1aa9b",
+ "label": "c06c",
+ "started_utc": "2026-12-12T18:56:36.892990+00:00",
+ "revision": "dc3c11e1aa9b",
+ "local_changes": false,
+ "diff_sha256": null,
+ "command": [
+  "c06c.py"
+ ],
+ "python": "3.14.3",
+ "numpy": "2.4.2",
+ "code_sha256": {
+  "c06b.py": "018b4f24616ff827d5ce30caa91a159a64b9a9a49adb90efb6e7ab332d89e5bc",
+  "c06c.py": "370f4ab85e557bd6540451bd20ef73358d8d9b3504b0b7436c0bf8b359a1fcde",
+  "checks.py": "0ef48258cef88830866d79c4bfae79176d0ff69fe36140f36c6acec2f180fae2",
+  "refsel.py": "a0baa898f05c2c5d23235e1a47f4ef17afe52c4698e24102717b1fe2a4289410",
+  "stage_a.py": "e53207ecd802ab7a4217a15edecdecd9ffccc0b88e6c0f4138718c22a1b91f48",
+  "synth.py": "36d7957d2a8783e68d8ba8971762c225ef0ecb43b31f41701a3f21f8b92e286f",
+  "test_refsel.py": "c4753c441f58b74039ef67b9620ac01fa97efe7bc20f0c31132e4b35b042aa4c"
+ },
+ "pts_env": {},
+ "outcome": "completed",
+ "ended_utc": "2026-12-12T18:56:40.324417+00:00"
+}
