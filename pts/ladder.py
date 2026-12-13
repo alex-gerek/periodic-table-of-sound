@@ -5,7 +5,7 @@ level, the divisions and the groupings above it (by 2 or by 3), each with its ev
 level a listener calls the beat is left open: listeners differ (half time, the bar of a waltz,
 the dotted beat of 6/8), and the ladder holds all of them.
 
-    from pts.ladder import ladder, on_ladder
+    from pts.ladder import ladder, on_ladder, reference_level
     levels = ladder(x, sr)   # [{"tau": s, "step": k or None, "z": evidence, "role": seed | division | grouping}]
     levels = ladder(x, sr, level_p=True)   # each level also gets "p", its surrogate p (evidence only)
     ref = reference_level(levels)          # {"tau", "second", "flag", "reason"} or None

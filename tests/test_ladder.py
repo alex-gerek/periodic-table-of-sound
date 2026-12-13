@@ -93,9 +93,22 @@ def test_level_p_is_evidence_only():
 # ---------------------------------------------------------------- reference level (journal step 2026-12-13-level-002)
 
 def _refsel():
-    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "experiments", "2026-12-12_reference_level"))
-    import refsel
-    return refsel
+    """The frozen R0 of experiments/2026-12-12_reference_level/refsel.py, without importing that module:
+    it needs SciPy for rule P, and CI has only NumPy. Its constants and the four functions R0 uses are
+    taken from the file's own source text and run as they are (the file itself is left unchanged)."""
+    import ast
+    import types
+    path = os.path.join(os.path.dirname(HERE), "experiments", "2026-12-12_reference_level", "refsel.py")
+    tree = ast.parse(open(path, encoding="utf-8").read())
+    keep = {"RANGE", "TAU0", "WIDTH_OCT", "FLAG_SHARE", "rungs", "prior", "_flag_by_scores", "rule_r0"}
+    body = [n for n in tree.body
+            if (isinstance(n, ast.FunctionDef) and n.name in keep)
+            or (isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id in keep for t in n.targets))]
+    m = types.ModuleType("refsel_r0")
+    m.np = np
+    exec(compile(ast.Module(body=body, type_ignores=[]), path, "exec"), m.__dict__)
+    assert keep <= set(m.__dict__)
+    return m
 
 
 def test_reference_level_equals_the_frozen_rule_r0():
