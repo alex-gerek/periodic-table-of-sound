@@ -1,0 +1,124 @@
+C0 done (37 s)
+B-v1 H-B3 True (389 s)
+B-v4 H-B3 True (742 s)
+50/972 done (814 s)
+100/972 done (843 s)
+150/972 done (869 s)
+200/972 done (899 s)
+250/972 done (924 s)
+300/972 done (950 s)
+350/972 done (980 s)
+400/972 done (1009 s)
+450/972 done (1041 s)
+500/972 done (1072 s)
+550/972 done (1105 s)
+600/972 done (1244 s)
+650/972 done (1388 s)
+700/972 done (1469 s)
+750/972 done (1640 s)
+800/972 done (1640 s)
+850/972 done (1649 s)
+900/972 done (1682 s)
+950/972 done (1708 s)
+pre-L checks {'R': True, 'N2': True, 'F2': True, 'B2': True} (1720 s)
+track_01 none v1 [] v4 []
+track_02 verified v1 [] v4 [np.float64(240.6), np.float64(80.2)]
+track_03 verified v1 [np.float64(219.3)] v4 [np.float64(219.3)]
+track_04 verified v1 [] v4 [np.float64(78.2)]
+track_05 verified v1 [324.3, np.float64(169.5), np.float64(84.8), np.float64(28.3)] v4 [324.3, np.float64(169.5), np.float64(84.8), np.float64(28.3)]
+track_06 verified v1 [] v4 [np.float64(226.7)]
+track_07 none v1 [] v4 [np.float64(120.5)]
+track_08 verified v1 [445.5, 152.2, np.float64(78.1), np.float64(39.1), np.float64(19.5)] v4 [445.5, 152.2, np.float64(78.1), np.float64(39.1), np.float64(19.5)]
+track_09 verified v1 [np.float64(78.4), np.float64(26.1)] v4 [np.float64(78.4), np.float64(26.1)]
+track_10 none v1 [np.float64(80.4)] v4 [np.float64(80.4)]
+track_11 none v1 [] v4 []
+track_12 verified v1 [] v4 [np.float64(64.4)]
+track_13 verified v1 [74.7, np.float64(38.0)] v4 [74.7, np.float64(38.0)]
+track_14 verified v1 [] v4 []
+track_15 none v1 [] v4 []
+track_16 verified v1 [480.0, np.float64(236.8), np.float64(118.4), np.float64(59.2)] v4 [480.0, np.float64(236.8), np.float64(118.4), np.float64(59.2)]
+track_17 verified v1 [np.float64(141.8)] v4 [np.float64(141.8)]
+track_18 verified v1 [211.0, np.float64(101.9), np.float64(50.9), np.float64(25.5)] v4 [211.0, np.float64(101.9), np.float64(50.9), np.float64(25.5)]
+{
+ "pre_L": {
+  "R": true,
+  "N2": true,
+  "F2": true,
+  "B2": true
+ },
+ "H4": false,
+ "H5": true,
+ "verified": {
+  "n": 13,
+  "v1_on": 5,
+  "v4_on": 6,
+  "lost": 0
+ },
+ "ambiguous (reported)": {
+  "n": 0,
+  "v1_on": 0,
+  "v4_on": 0,
+  "lost": 0
+ },
+ "stage_B": {
+  "B-v1": {
+   "coverage": "5/13",
+   "H_B1": true,
+   "H_B2": true,
+   "H_B3": true,
+   "holds": true,
+   "M1/M2": {
+    "B0": [
+     "2/5",
+     "2/13"
+    ],
+    "R0": [
+     "5/5",
+     "5/13"
+    ],
+    "R1": [
+     "5/5",
+     "5/13"
+    ],
+    "P": [
+     "3/5",
+     "3/13"
+    ],
+    "R2": [
+     "5/5",
+     "5/13"
+    ]
+   }
+  },
+  "B-v4": {
+   "coverage": "6/13",
+   "H_B1": true,
+   "H_B2": true,
+   "H_B3": true,
+   "holds": true,
+   "M1/M2": {
+    "B0": [
+     "2/6",
+     "2/13"
+    ],
+    "R0": [
+     "6/6",
+     "6/13"
+    ],
+    "R1": [
+     "6/6",
+     "6/13"
+    ],
+    "P": [
+     "4/6",
+     "4/13"
+    ],
+    "R2": [
+     "6/6",
+     "6/13"
+    ]
+   }
+  }
+ },
+ "decision": "(c) v1 kept, reference-level field added"
+}

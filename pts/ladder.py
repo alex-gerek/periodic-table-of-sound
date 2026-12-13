@@ -8,6 +8,12 @@ the dotted beat of 6/8), and the ladder holds all of them.
     from pts.ladder import ladder, on_ladder
     levels = ladder(x, sr)   # [{"tau": s, "step": k or None, "z": evidence, "role": seed | division | grouping}]
     levels = ladder(x, sr, level_p=True)   # each level also gets "p", its surrogate p (evidence only)
+    ref = reference_level(levels)          # {"tau", "second", "flag", "reason"} or None
+
+The reference level (journal steps 2026-12-12-level-001 and 2026-12-13-level-002) picks one rung: the one
+closest to a 0.6 s period. Checked against one listener's tapping on 13 live tracks, it chose the tapped
+level whenever that level was on the ladder (5 of 5, the old rule's seed 2 of 5), but the ladder held the
+tapped level on only 5 of the 13, so it is a reference, not a beat tracker.
 
 Frozen on 2026-11-13 after the held-out check: coverage 0.965 on both held-out groove sets,
 12 of 12 tapped tracks, meter 0.888 and 0.955 against baselines 0.629 and 0.731, all 120
@@ -153,6 +159,30 @@ def ladder(x, sr, z_acc=None, level_p=False, p_k=199, p_seed=0):
             else:
                 lv["p"] = P.surrogate_p_at(e, fs, lv["tau"], min(SEED_LO, 0.5 * lv["tau"]), P.autocorr, k=p_k, seed=p_seed)["p"]
     return levels
+
+
+REF_RANGE = (0.25, 2.0)           # rungs the reference level may be (the seed range)
+REF_TAU0 = 0.6                    # the prior's centre in seconds, fixed from the literature before scoring
+REF_WIDTH_OCT = 1.0               # the prior's sd in octaves
+REF_FLAG_SHARE = 0.8              # runner-up score >= this share of the best -> flagged
+
+
+def reference_level(levels):
+    """Rule R0 of level-001, frozen at b38183c: the rung in REF_RANGE with the highest log-Gaussian prior
+    around REF_TAU0, flagged with the runner-up when that scores >= REF_FLAG_SHARE of the best.
+    Returns {"tau", "second", "flag", "reason"}, or None when no rung is in range."""
+    taus = sorted({float(lv["tau"]) for lv in levels if REF_RANGE[0] <= lv["tau"] <= REF_RANGE[1]}, reverse=True)
+    if not taus:
+        return None
+    scores = np.array([np.exp(-(np.log2(t / REF_TAU0)) ** 2 / (2 * REF_WIDTH_OCT ** 2)) for t in taus])
+    order = np.argsort(scores)[::-1]
+    best = taus[order[0]]
+    if len(taus) == 1:
+        return {"tau": best, "second": None, "flag": False, "reason": "single rung"}
+    sb, s2 = scores[order[0]], scores[order[1]]
+    if sb > 0 and s2 >= REF_FLAG_SHARE * sb:
+        return {"tau": best, "second": taus[order[1]], "flag": True, "reason": "prior close"}
+    return {"tau": best, "second": None, "flag": False, "reason": "clear"}
 
 
 def on_ladder(levels, beat, tol=0.03):

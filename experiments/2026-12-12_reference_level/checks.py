@@ -68,11 +68,12 @@ def envelope_step(sr=S.SR, hop_s=0.005):
 C06B_FRAMES = {"0.5 s": (100, 100.5), "1 s": (200, 200.5), "2 s": (400, 399.5)}
 
 
-def c06b(rules=("B0", "R0", "R1", "P", "R2"), tau0_r2=R.TAU0):
+def c06b(rules=("B0", "R0", "R1", "P", "R2"), tau0_r2=R.TAU0, ladder_fn=None):
     """Plain clicks (no accent) whose period is a whole or a half number of envelope frames, derived from
     the real step. Each rule must choose the same rung relative to the period in both versions. The 1 s case
     is the sibling project's failure mode inside our range (its double, 2 s, can be chosen); at 2 s the
-    double (4 s) is outside the choice range by construction, which is reported."""
+    double (4 s) is outside the choice range by construction, which is reported.
+    ladder_fn (default pts.ladder.ladder) lets step ladder-005 run the same check on the v4 ladder."""
     step = envelope_step()
     det, ok = {"step_samples": step, "step_s": step / S.SR}, True
     for name, (on, half) in C06B_FRAMES.items():
@@ -83,7 +84,7 @@ def c06b(rules=("B0", "R0", "R1", "P", "R2"), tau0_r2=R.TAU0):
             exact = abs(lag - round(lag)) < 1e-9 if tag == "on frame" else abs(lag - round(lag) - 0.5) < 1e-9 or abs(lag - round(lag) + 0.5) < 1e-9
             ok &= exact
             x = S.pulse(period, 1)
-            lv = L.ladder(x, S.SR)
+            lv = (ladder_fn or L.ladder)(x, S.SR)
             ch = R.choose_all(lv, x, S.SR, tau0_r2=tau0_r2)
             rel[tag] = {r: (ch[r]["tau"] / period if ch[r] else None) for r in rules}
             det[f"{name}, {tag}"] = {"period_s": period, "lag_frames": lag, "lag_exact": exact,
@@ -108,7 +109,8 @@ def c06b(rules=("B0", "R0", "R1", "P", "R2"), tau0_r2=R.TAU0):
 C06C_FRAMES = (196, 196.5)
 
 
-def c06c(rules=("B0", "R0", "R1", "P", "R2"), tau0_r2=R.TAU0):
+def c06c(rules=("B0", "R0", "R1", "P", "R2"), tau0_r2=R.TAU0, ladder_fn=None):
+    """ladder_fn: as in c06b (default v1; ladder-005 passes the v4 ladder)."""
     step = envelope_step()
     det, ok, testable = {"step_samples": step}, True, 0
     for accent in (1, 2):
@@ -119,7 +121,7 @@ def c06c(rules=("B0", "R0", "R1", "P", "R2"), tau0_r2=R.TAU0):
             exact = abs(2 * lag - round(2 * lag)) < 1e-9 and (abs(lag - round(lag)) < 1e-9) == (tag == "on frame")
             ok &= exact
             x = S.pulse(period, accent)
-            lv = L.ladder(x, S.SR)
+            lv = (ladder_fn or L.ladder)(x, S.SR)
             rr = R.rungs(lv)
             has = {"period": any(abs(t / period - 1) <= 0.03 for t in rr),
                    "double": any(abs(t / (2 * period) - 1) <= 0.03 for t in rr)}
