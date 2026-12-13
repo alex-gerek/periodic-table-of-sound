@@ -88,3 +88,50 @@ def test_level_p_is_evidence_only():
     assert [{k: v for k, v in lv.items() if k != "p"} for lv in with_p] == plain
     assert all(0.0 < lv["p"] <= 1.0 for lv in with_p)
     assert with_p[[lv["role"] for lv in with_p].index("seed")]["p"] == 1 / 40   # a clear beat sits at the floor
+
+
+# ---------------------------------------------------------------- reference level (journal step 2026-12-13-level-002)
+
+def _refsel():
+    """The frozen R0 of experiments/2026-12-12_reference_level/refsel.py, without importing that module:
+    it needs SciPy for rule P, and CI has only NumPy. Its constants and the four functions R0 uses are
+    taken from the file's own source text and run as they are (the file itself is left unchanged)."""
+    import ast
+    import types
+    path = os.path.join(os.path.dirname(HERE), "experiments", "2026-12-12_reference_level", "refsel.py")
+    tree = ast.parse(open(path, encoding="utf-8").read())
+    keep = {"RANGE", "TAU0", "WIDTH_OCT", "FLAG_SHARE", "rungs", "prior", "_flag_by_scores", "rule_r0"}
+    body = [n for n in tree.body
+            if (isinstance(n, ast.FunctionDef) and n.name in keep)
+            or (isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id in keep for t in n.targets))]
+    m = types.ModuleType("refsel_r0")
+    m.np = np
+    exec(compile(ast.Module(body=body, type_ignores=[]), path, "exec"), m.__dict__)
+    assert keep <= set(m.__dict__)
+    return m
+
+
+def test_reference_level_equals_the_frozen_rule_r0():
+    R = _refsel()
+    rng = np.random.default_rng(20261213)
+    for _ in range(2000):
+        n = int(rng.integers(0, 6))
+        levels = [{"tau": float(np.exp(rng.uniform(np.log(0.05), np.log(4.5)))), "role": "division"} for _ in range(n)]
+        if rng.random() < 0.3 and levels:                 # exact ties and repeated periods
+            levels.append(dict(levels[0]))
+        assert L.reference_level(levels) == R.rule_r0(levels)
+
+
+def test_reference_level_cases():
+    assert L.reference_level([]) is None
+    assert L.reference_level([{"tau": 0.1}, {"tau": 3.0}]) is None
+    r = L.reference_level([{"tau": 0.3}, {"tau": 0.62}, {"tau": 1.24}])
+    assert r["tau"] == 0.62 and not r["flag"]
+    r = L.reference_level([{"tau": 0.6 * 2 ** 0.5}, {"tau": 0.6 / 2 ** 0.5 * 1.001}])
+    assert r["flag"] and r["second"] is not None
+
+
+def test_reference_level_on_a_ladder():
+    x = clicks(0.5, 2)
+    lv = L.ladder(x, SR)
+    assert abs(L.reference_level(lv)["tau"] - 0.5) < 0.015

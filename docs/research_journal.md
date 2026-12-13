@@ -1045,3 +1045,102 @@ v4 = v1 first, as in ladder-004: every level v1 reports is kept; each added leve
 
 - Before the public export, three files of level-001 held local paths: the `opened_files` list of stage A's `results.json` (absolute paths of the repository, the tapping folders and the metro stems), the crash traceback in the console of the crashed run (the Python package folder), and one unit-test string with a drive path. The paths were replaced by placeholders (`<repo>`, `<PTS_data>`, `<metro stems>`, `<python site-packages>`) and the test string by a neutral drive; the meaning is unchanged (C0.3 still shows no path into check L). The unredacted files remain in the local history (commit `8bb7789` and before).
 - The export tool's scan matched a Windows user-folder path only when written with single backslashes, not in its JSON-escaped form (doubled backslashes) or with forward slashes; both forms are now caught too (internal tool, not exported).
+
+#### Code for ladder-005, 2026-12-12 (owner's go-ahead for code and tests; nothing run on data)
+
+- **Owner's decision (2026-12-12):** write and test the code today; the development and held-out runs come after the private sibling project's long run on 2026-12-13, in daytime, one heavy job at a time.
+- **Written:** `experiments/2026-12-12_ladder_v4/` (`ladder_v4.py`, `generators_v4.py`, `checks_v4.py`, `dev_sweep.py`, `holdout.py`, `test_ladder_v4.py`, `README.md`). Level-001's `checks.py` gained an optional `ladder_fn` argument for C0.6b and C0.6c (default `pts.ladder.ladder`, behaviour unchanged, its 10 tests pass) so that the same checks run on the v4 ladder.
+- **Unit tests:** 14 pass, synthetic only (seeds 123000 and up, in no registered set). They include C0.1 (all off = v1, levels to 1e-9 s), arm A0 = `ladder_v3.ladder(h=H)` exactly, C0.2 for every arm, C0.4 (D's seed is the period on and between frames on all C0.6b and C0.6c signals; on whole frames it equals v1's seed within 0.5%), D's seed kept when its rung already exists (clarification 2), the B2 counts, the selection rule, B0 = v1's seed on the v4 ladder, and the path guard.
+- **One implementation error found by the tests and fixed before commit:** in ladder_v3's walk a level found by v1's rule *after* an H level was labelled as v1's (ext None) although v1's ladder does not have it. v4 now carries the H tag along the chain (labels only; the levels are identical to ladder_v3's, which the A0 test checks).
+- **Implementation choices the plan left open (for review):**
+  1. A walk (from v1's seed or from D's) passes through every level it finds, including one not added because a level within 3% exists.
+  2. D's seed is confirmed like v1's seed (`confirm_period` with tau_lo = 0.25 s), then by H, as `ladder_v3._seed`; c_m = round(m x lambda) rounds half up.
+  3. Fv is ladder-004's path (a) with v1's seed rule on the flux envelope; D is not applied to it.
+  4. B0 on the v4 ladder is v1's seed-rule period when v1's rule or H confirmed it; a seed found by D or Fv (role "seed" only when v1's ladder was empty) is relabelled before level-001's rules run.
+  5. The held-out run stops before L if **either** B-v1 or B-v4 fails a level-001 R0 gate or H-B3, as clarification 1 (point 4) reads literally, although a B-v4 failure alone would only block the reference-level field on v4.
+  6. C0.1 runs on dev grooves 0-9 and the dev live excerpts in the sweep, and on final grooves 50000-50009 (set R) in the held-out run; N 4000-4119 is reported in development but is not a constraint (the plan lists none for it).
+  7. H4 counts "verified" and "ambiguous" tracks as ladder-004's `score_L.py` did; stage B scores "verified" only, as level-001's `stage_b.py`.
+  8. Between-frames pulses: kind = seed // 2 mod 3 (whole, half, random fraction), even seeds clicks and odd seeds grooves; flooring the frame count lets the tempo reach about 200.5 BPM.
+- **Smoke timing** (non-registered seeds, single process): about 2.3 s per development signal for v1 plus four arms, and 0.8 to 2.2 s per held-out signal; one D4 signal with v4 and the rule data 0.8 s. Estimated: development sweep about 15 to 25 minutes on 7 workers; held-out run about 20 to 30 minutes (the two H-B3 sweeps run in one process, about 11 minutes). Below the earlier estimate of 80 to 130 minutes.
+- **Next:** code review by the second assistant; then, after the sibling project's run, the development sweep, the freeze (a commit setting `FROZEN`), and the held-out run.
+
+#### Code review of ladder-005, 2026-12-12: two errors fixed (nothing run on data)
+
+- **Error 1, B0 (found by the second assistant on a mock ladder):** `v4_for_rules()` relabelled only seeds found by D or Fv, so a seed that v1's rule rejected and H confirmed kept the role "seed", and B0 answered where v1 gives no answer. This contradicts the plan (B0 = v1's seed everywhere) and item 4 of the implementation choices above, which is withdrawn. **Fix:** `b0_view()` relabels every seed whose component is not v1's rule (H, D, D+H, Fv, Fv+H); on the v4 ladder B0 is then exactly the seed of the unchanged v1 ladder. A test checks this on mock ladders for every component and on six synthetic signals against `pts.ladder.ladder`.
+- **Error 2, C0 failures and adoption:**
+  - On L, a lost v1 level (C0.2) only blocked adopting v4, after which outcome (c) "v1 + R0" could still be taken. Now a C0.2 failure on L stops the run as **invalid**, with the evidence saved and **no adoption decision**.
+  - A failed level-001 R0 behaviour gate stopped with valid = True. Now it is invalid.
+  - `stop()` takes validity explicitly. C0 failures are invalid runs (decision None); H-B3 failures and failed held-out checks before L are valid negative results ("nothing adopted; L stays sealed").
+  - In the development sweep, C0.1 and C0.2 are now decided before any metric is computed. If either fails, the raw results are saved and no metric or selection is produced.
+- **H4 counts verified tracks only,** as pre-registered (item 7 above is withdrawn); ambiguous tracks are reported apart. The decision rule is a separate function, `decide()`.
+- **New tests for the corrected branches:** B0 view (mock and real ladders), H4 on verified only with ambiguous apart, the joint rule (a)-(d), a C0.2 loss on L, the R0-gate failure as an invalid run, the H-B3 failure as a valid negative with L sealed (both through `holdout.main()` with the expensive parts patched and the output in a temporary folder), and the development C0.2 count. 20 tests of ladder-005 and 10 of level-001 pass (30); synthetic only.
+- Precision on the line above: the C0.2 loss on L is tested where it is detected (`l_summary` sets C0.2 false). The stop that follows in `main()` is the same `stop(..., valid=False)` call that the R0-gate test exercises; the L branch itself is not run in a test, because that would need L's files.
+
+#### Code review of ladder-005 closed, 2026-12-12
+
+- The second assistant closed the code review at `406ac61` with no blocking remarks and reran the tests itself (30 of 30 pass). The limit of the test of the L-stage stop is recorded above. Nothing was run on data; L is sealed.
+- **Order of the runs (already authorised, no new go-ahead needed):** on 2026-12-13, after the private sibling project's long run has finished, in daytime: the development sweep, then a commit freezing the chosen arm (`FROZEN` in `ladder_v4.py`), then the held-out run. L is opened only if every check before it holds.
+
+#### ladder-005 runs started, 2026-12-13
+
+- 08:07 local time: the sibling project's long run has finished (reported by the session that runs it), no other heavy job is running, and the owner said to start. The development sweep starts now in the background at below-normal priority with 7 workers. Expected: about 15 to 25 minutes, then the freeze commit and the held-out run (about 20 to 30 minutes), all well before evening.
+
+#### ladder-005 development sweep: outcome, and the freeze, 2026-12-13
+
+- **Run** `20261213T130757Z-dev-6441ed9c094e` (3,203 s, 7 workers, below-normal priority; slower than the smoke estimate of 15 to 25 minutes, about 1.4 s per signal in the pool). **Valid:** C0.1, C0.2, C0.3 (live set 1 hashes), C0.4 and C0.5 passed.
+- **Results** (development, so optimistic; v1 beside):
+
+| | v1 | A0 (H) | A1 (H+D) | A2 (H+Fv) | A3 (H+D+Fv) |
+|---|---|---|---|---|---|
+| Dev grooves coverage / median size / meter (baseline 0.662) | 0.980 / 2 / 0.925 | 0.980 / 2 / 0.925 | 0.980 / 2 / 0.938 | 0.980 / 2 / 0.925 | 0.980 / 2 / 0.938 |
+| Dev negatives 2000-2119 non-empty | 0/120 | 0/120 | 0/120 | 0/120 | 0/120 |
+| Free rhythm 4200-4319 + 4400-4519 non-empty | 1/240 | 1/240 | 1/240 | 2/240 | 2/240 |
+| N 4000-4119 non-empty (reported) | 0/120 | 0/120 | 0/120 | 0/120 | 0/120 |
+| Live set 1, tapped beat on the ladder | 6/16 | 7/16 | 7/16 | 8/16 | 8/16 |
+| Clicks / J / bars / claps / tones | 502 / 189 / 186 / 90 / 96 | 558 / 265 / 187 / 98 / 98 | 562 / 267 / 188 / 99 / 98 | 565 / 267 / 187 / 98 / 98 | 567 / 269 / 188 / 99 / 98 |
+| Between-frames pulses: beat on the ladder | 200/200 | 200/200 | 200/200 | 200/200 | 200/200 |
+| Between-frames pulses: seed = beat / seed = double | 181 / 14 | 181 / 14 | 188 / 8 | 181 / 14 | 188 / 8 |
+| Constraints | — | yes | yes | yes | yes |
+
+- Live tracks added: track_05 (H) and track_10 (Fv); none lost. Non-empty free-rhythm ladders: seed 4310 (sung tones, random timing; 308.4 and 149.2 BPM) for v1 and every arm, and seed 4283 (claps, random timing; 39.3 BPM) for the Fv arms, the same 39.3 BPM case that ladder-004's diagnosis had found on F.
+- **What D did:** on the 200 development between-frames pulses the seed became the double in 8 instead of 14 and the beat in 188 instead of 181; every pulse already had its beat somewhere on the ladder. D also raised the dev groove meter from 0.925 to 0.938.
+- **Selection rule:** every arm meets the constraints. A2 and A3 have the most live tracks (8); A3 has more synthetic signals on (+158 against +152). **A3 is chosen and frozen** (`FROZEN = "A3"` in `ladder_v4.py`, this commit). B2 therefore runs in the held-out run.
+
+#### ladder-005 and level-001 stage B: held-out outcome, 2026-12-13
+
+- **Run** `20261213T140202Z-final-3175630a2b55` (1,761 s, 09:02 to 09:31, 7 workers, below-normal priority), frozen arm A3. **Valid:** C0.1, C0.4 (D), level-001's R0 gates for B-v1 and B-v4 (C0.4, C0.6b, C0.6c; B0 fails C0.6c on both ladders, as in stage A, and is only reported), C0.2 on every held-out signal and on L, the taps.json hash and all excerpt hashes of L.
+- **Checks before L (all hold):**
+  - **H-B3**, fresh families 9400 to 9419: families with a flip-back, B0 17 and R0 11, the same on the v1 and the v4 ladder. Holds for B-v1 and B-v4.
+  - **R:** final grooves coverage v1 0.965, v4 0.970; `holdout_b` 0.965 and 0.965; median size 3 everywhere; meter v1 0.888 and 0.955, v4 0.878 and 0.955 (baselines 0.622 to 0.731); tapped tracks 12/12 for both; R negatives 120/120 empty for both. Holds.
+  - **N2** (5000 to 5119): v4 0/120 non-empty (v1 0/120). Holds.
+  - **F2** (5200 to 5319): v4 1/120 non-empty (v1 0/120); the bound is 6. Holds.
+  - **B2** (5600 to 5799): beat on v4's ladder 200/200; seed = beat, v1 181 and v4 185; seed = double, v1 16 and v4 14. All three counts hold. D's effect is smaller here than in development (14 to 8 there).
+- **Check L (opened once, 18 excerpts; 13 verified, no ambiguous, 5 none):**
+  - verified tracks with the tapped beat on the ladder: **v1 5/13, v4 6/13** (track_12 added: 64.4 BPM by H, tapped 64.9; none lost). **H4 fails** (it needs v1 + 2 = 7).
+  - **H5 holds:** both unmetred controls (track_01, track_15) are empty for v4. Reported: one other "none" track (track_07) gets a v4 ladder (120.5 BPM, Fv+H); v1 gives none there.
+  - Other v4 additions on verified tracks did not hit the tapped beat: track_02 (H; 240.6 and 80.2 BPM, tapped 61.2), track_04 (Fv; 78.2, tapped 62.1), track_06 (H; 226.7, tapped 56.4).
+- **Level-001 stage B on L:**
+
+| | B-v1 (v1 ladder) | B-v4 (v4 ladder) |
+|---|---|---|
+| Verified tracks with the tapped beat on the ladder | 5/13 | 6/13 |
+| M1 (hit given coverage): B0 / **R0** / R1 / P / R2 | 2/5 / **5/5** / 5/5 / 3/5 / 5/5 | 2/6 / **6/6** / 6/6 / 4/6 / 6/6 |
+| M2 (end to end): B0 / **R0** | 2/13 / **5/13** | 2/13 / **6/13** |
+| H-B1 (R0 >= 0.70 x covered and >= B0) / H-B2 (R0 M2 >= B0) / H-B3 | hold / hold / hold | hold / hold / hold |
+
+  - R0 chose the tapped level on every verified track whose tapped beat was on the ladder. B0 (the old rule's seed) chose a double or half on track_05, track_13 and track_16 (169.5, 38.0, 236.8 BPM against tapped 85.8, 74.8, 117.5). One R0 choice was flagged (track_08, a miss whose tapped beat is not on the ladder).
+- **Decision by the pre-registered joint rule: outcome (c).** v4 is not adopted (H4 fails); `pts` keeps ladder v1, and **the reference-level field (rule R0, frozen at `b38183c`) is adopted** on the v1 ladder, because B-v1 holds. v4 stays an experiment. As pre-registered, check L is development data from now on; the next live ladder candidate needs a new blind set.
+- **What this teaches:**
+  - The three components each did what their synthetic tests promised: H and Fv reach soft or slow beats, and D halves the between-frames doubling in development (less held out). On 13 live tracks this added only one tapped beat. Most misses on L are not doublings. Either the ladder is empty (track_14) or it finds a different pulse, often about 4/3 or 3/2 of the tapped one (track_02, 04, 06, 09).
+  - The reference rule matters more than the ladder's extra levels. On the same ladders, picking the rung nearest 0.6 s turned 2 hits into 5 (v1) or 6 (v4) of 13.
+- **Next:** implement the adopted field in `pts` (a reviewed change linked to this entry and to level-001), and decide with the owner how to get a new blind live set before any further ladder candidate.
+- **Review of the outcome closed (2026-12-13):** the second assistant checked the saved results, the counts, the adoption conditions and the code hashes, and found decision (c) consistent with the protocol; no blocking remarks, no audio recomputed. Its caution is recorded: R0 hits the tapped level whenever that level is on the ladder (5/5 on v1), but end to end the system finds the tapped beat on 5 of 13 live tracks, so **finding the pulse in live music remains open**. The adopted field is not yet in `pts`.
+
+### 2026-12-13-level-002: the adopted reference level goes into pts (issue #41)
+
+- **State:** implementation of a decision already taken (level-001 stage B, joint-rule outcome (c) of ladder-005). No new method, no data run.
+- **Change:** `pts.ladder.reference_level(levels)`, rule R0 exactly as frozen at `b38183c` (`experiments/2026-12-12_reference_level/refsel.py`, unchanged since): the rungs are the ladder's levels inside 0.25 to 2.0 s, each period once; the score is a log-Gaussian prior around 0.6 s with a width of 1 octave; the highest score is chosen; when the runner-up scores at least 0.8 of the best, the result is flagged and the runner-up is reported. An empty ladder, or one with no rung in range, gives None. The ladder's levels themselves are unchanged.
+- **Meaning, as validated:** the level that is closest to a 0.6 s period, checked against one listener's tapping. On 13 live tracks it chose the tapped level whenever that level was on the ladder (5 of 5), but end to end only 5 of 13 tracks had the tapped beat chosen; it is not "the beat" in general.
+- **Checks:** a test compares `reference_level` with the frozen `refsel.rule_r0` on random ladders and on the C0.6b/C0.6c signals; the existing ladder tests must still pass.
+- **Outcome:** `reference_level` added to `pts/ladder.py` with three tests (equal to the frozen `rule_r0` on 2,000 random ladders including repeated periods; edge cases; a click ladder). All 134 repository tests pass (6 expected failures unchanged). ROADMAP updated.
+- **CI failure on the export PR, fixed (2026-12-13):** GitHub's checks failed because the new test imported `experiments/2026-12-12_reference_level/refsel.py`, which imports SciPy (for rule P); CI installs only NumPy and pytest. The test now takes R0's constants and four functions from that file's source text (parsed, not imported) and runs them unchanged, so the comparison is still against the frozen code and the file itself is untouched. The usage line in `pts/ladder.py` now imports `reference_level` too. With SciPy blocked, all 134 tests pass (6 expected failures).

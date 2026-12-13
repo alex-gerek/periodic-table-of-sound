@@ -1,0 +1,28 @@
+{
+ "run_id": "20261213T130757Z-dev-6441ed9c094e",
+ "label": "dev",
+ "started_utc": "2026-12-13T13:07:57.871376+00:00",
+ "revision": "6441ed9c094e",
+ "local_changes": false,
+ "diff_sha256": null,
+ "command": [
+  "dev_sweep.py",
+  "dev",
+  "7"
+ ],
+ "python": "3.14.3",
+ "numpy": "2.4.2",
+ "code_sha256": {
+  "checks_v4.py": "eeca08f3a5532a5b1b62b8d1fb392662f515cdc724c7686e58452516d5441b03",
+  "dev_sweep.py": "c484f7137649da4860c5b0f8591d0cfb1b989e80e47331d8e54baf838b7fc14d",
+  "generators_v4.py": "566687c588ab93c673d93d7cd6338137aa548477f80f62c764fa4ec5e3785296",
+  "holdout.py": "ff4d791dd2ebb95df7a5af8e4e606dc34ef7663a9ab4abc0ec6c2d45ee137b01",
+  "ladder_v4.py": "245b4e296fb94891b52c7c698fecc2103d87110c356f14912710f371ea2bf377",
+  "test_ladder_v4.py": "ff51204db9b343d7b118526c020318053ecaa22554960588f18fe420e2110399"
+ },
+ "pts_env": {
+  "PTS_TAPPING_DIR": "cae05ce0776ddf78"
+ },
+ "outcome": "completed",
+ "ended_utc": "2026-12-13T14:01:21.251537+00:00"
+}
